@@ -5,7 +5,7 @@ Tags: PayPal, Events, Tickets, PayPal Buttons, ecommerce
 Author URI: https://wpplugin.org
 Requires at least: 3.5
 Tested up to: 4.4.2
-Stable tag: 1.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,7 +57,7 @@ WP Plugin is an offical PayPal Partner based in Boulder, Colorado. You can visit
 > * Further Plugin Development
 >
 >
-> [You can learn more about the Pro version here](https://wpplugin.org/easy-paypal-events/)
+> [You can learn more about the Pro version here](https://wpplugin.org/downloads/easy-paypal-events-pro/)
 
 
 
@@ -90,11 +90,21 @@ Yes, there is no limit to the amount you can put on one post / page, or your ent
 
 == Changelog ==
 
+= 1.0.1 =
+* 3/8/16
+* Update - Updated tested up to tag.
+* Update - Updated pro url links.
+
 = 1.0 =
 * 2/16/16
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+* 3/8/16
+* Update - Updated tested up to tag.
+* Update - Updated pro url links.
 
 = 1.0 =
 * 2/16/16

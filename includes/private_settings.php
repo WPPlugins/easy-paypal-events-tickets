@@ -617,9 +617,9 @@ function wpeevent_plugin_options() {
 <div class="dashicons dashicons-yes" style="margin-bottom: 6px;"></div> Further Plugin Development <br />
 
 <br />
-<center><a target='_blank' href="https://wpplugin.org/easy-paypal-events/" class='button-primary' style='font-size: 17px;line-height: 28px;height: 32px;'>Learn More</a></center>
+<center><a target='_blank' href="https://wpplugin.org/downloads/easy-paypal-events-pro/" class='button-primary' style='font-size: 17px;line-height: 28px;height: 32px;'>Learn More</a></center>
 <br />
-<center><a target='_blank' href="https://wpplugin.org/easy-paypal-events#demo" class='button-secondary'>View Demo</a></center>
+<center><a target='_blank' href="https://wpplugin.org/downloads/easy-paypal-events-pro/#demo" class='button-secondary'>View Demo</a></center>
 <br />
 
 	</div>
