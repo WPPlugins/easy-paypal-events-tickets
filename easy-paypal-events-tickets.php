@@ -1,14 +1,14 @@
 <?php
 
 /*
-Plugin Name: Easy PayPal Events
+Plugin Name: PayPal Events
 Plugin URI: https://wpplugin.org/easy-paypal-tickets/
 Description: A simple and easy way to sell tickets for events.
 Tags: PayPal, Events, Tickets, PayPal Buttons, eCommerce
 Author: Scott Paterson
 Author URI: https://wpplugin.org
 License: GPL2
-Version: 1.0.1
+Version: 1.0.2
 */
 
 /*  Copyright 2014-2016 Scott Paterson

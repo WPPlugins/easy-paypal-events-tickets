@@ -1,11 +1,11 @@
-=== Easy PayPal Events ===
+=== PayPal Events ===
 Contributors: scottpaterson,wp-plugin
 Donate link: https://wpplugin.org/donate/
 Tags: PayPal, Events, Tickets, PayPal Buttons, ecommerce
 Author URI: https://wpplugin.org
 Requires at least: 3.5
-Tested up to: 4.4.2
-Stable tag: 1.0.1
+Tested up to: 4.7
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ WP Plugin is an offical PayPal Partner based in Boulder, Colorado. You can visit
 
 
 
-= Easy PayPal Events Features =
+= PayPal Events Features =
 
 *	View tickets sold in your WordPress admin
 *	Customers receive an email eTicket that contains a QR code
@@ -43,7 +43,7 @@ WP Plugin is an offical PayPal Partner based in Boulder, Colorado. You can visit
 *	Add Up To 3 Items Per Event
 
 
-> #### Easy PayPal Events Pro
+> #### PayPal Events Pro
 > We offer a Pro version of this plugin for business owners who need more features.<br />
 >
 > * Add Up To 15 Items Per Event
@@ -90,6 +90,11 @@ Yes, there is no limit to the amount you can put on one post / page, or your ent
 
 == Changelog ==
 
+= 1.0.2 =
+* 8/21/16
+* Update - Update - Updated tested up to tag.
+* Update - Update - UUpdated plugin name, dropped the word easy at the beginning.
+
 = 1.0.1 =
 * 3/8/16
 * Update - Updated tested up to tag.
@@ -100,6 +105,11 @@ Yes, there is no limit to the amount you can put on one post / page, or your ent
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+* 8/21/16
+* Update - Update - Updated tested up to tag.
+* Update - Update - UUpdated plugin name, dropped the word easy at the beginning.
 
 = 1.0.1 =
 * 3/8/16
