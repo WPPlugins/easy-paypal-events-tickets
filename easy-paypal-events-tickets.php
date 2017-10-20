@@ -8,7 +8,7 @@ Tags: PayPal, Events, Tickets, PayPal Buttons, eCommerce
 Author: Scott Paterson
 Author URI: https://wpplugin.org
 License: GPL2
-Version: 1.0.2
+Version: 1.0.3
 */
 
 /*  Copyright 2014-2016 Scott Paterson
@@ -47,24 +47,24 @@ class wpeevent_wpeasyevents {
 	$admin_email = get_option( 'admin_email' );
 
 	$wpeevent_settingsoptions = array(
-		'currency'    => '25'
-		,'language'    => '3'
-		,'liveaccount'    => ''
-		,'sandboxaccount'    => ''
-		,'mode'    => '2'
-		,'show_currency'    => '0'
-		,'size'    => '2'
-		,'opens'    => '2'
-		,'no_note'    => '1'
-		,'no_shipping'    => '1'
+		'currency'    				=> '25'
+		,'language'    				=> '3'
+		,'liveaccount'    			=> ''
+		,'sandboxaccount'    		=> ''
+		,'mode'    					=> '2'
+		,'show_currency'    		=> '0'
+		,'size'    					=> '2'
+		,'opens'    				=> '2'
+		,'no_note'    				=> '1'
+		,'no_shipping'    			=> '1'
 		,'admin_email_template'		=> 'You have received an order from {payer_email} <br /><br /> You Sold: <br /> {sold_table} <br /> Payment Total - {txn_total} <br /> PayPal ID: {txn_id}'
 		,'customer_email_template'	=> 'Thank you for your purchase. Your order is now complete. <br /><br /> <strong>Your ticket details:</strong><br /> {sold_table} <br /> <strong>Payment Total</strong> - {txn_total} <br /> <strong> QR Code:</strong> - {qr_code}'
 		,'admin_subject'			=> 'New Customer Order - #{order_num}'
 		,'customer_subject'			=> 'Order Complete - #{order_num}'
-		,'cancel'    => ''
-		,'return'    => ''
-		,'note'    => '1'
-		,'upload_image'    => ''
+		,'cancel'    				=> ''
+		,'return'    				=> ''
+		,'note'    					=> '1'
+		,'upload_image'    			=> ''
 		,'send_admin_email'			=> '1'
 		,'admin_from'				=> 'WordPress'
 		,'admin_email'				=> $admin_email

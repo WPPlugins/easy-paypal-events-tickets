@@ -406,7 +406,7 @@ function wpeevent_options($atts) {
 	
 	// border
 	if ($wpeevent_button_border == "1") {
-		$output .= "<style> .main-table_$post_id tr { border: 1px solid #d1d1d1 !important; } table { table-layout: fixed; } .row-qty { width: 15%; } .row-name { width: 30%; } .row-price { width: 15%; } .row-desc { width: 40%; }</style>";
+		$output .= "<style> .main-table_$post_id tr { border: 1px solid #d1d1d1 !important; } table { table-layout: fixed; border-collapse: collapse; } .row-qty { width: 15%; } .row-name { width: 30%; } .row-price { width: 15%; } .row-desc { width: 40%; }</style>";
 	} else {
 	// no border
 		$output .= "<style> .main-table_$post_id,.main-table_$post_id td,main-table_$post_id tr { border: 0px solid #000000 !important; } table { table-layout: fixed; } .row-qty { width: 15%; } .row-name { width: 30%; } .row-price { width: 15%; } .row-desc { width: 40%; }</style>";
