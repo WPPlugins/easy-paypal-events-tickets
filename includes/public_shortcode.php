@@ -65,7 +65,7 @@ function wpeevent_options($atts) {
 	if ($value['mode'] == "1") {
 		$account = $value['sandboxaccount'];
 		$path = "sandbox.paypal";
-	} elseif ($value['mode'] == "2")  {
+	} else {
 		$account = $value['liveaccount'];
 		$path = "paypal";
 	}
