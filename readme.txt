@@ -4,9 +4,9 @@ Donate link: https://wpplugin.org/donate/
 Tags: PayPal, Events, Tickets, PayPal Buttons, ecommerce
 Author URI: https://wpplugin.org
 Requires at least: 3.5
-Tested up to: 4.8
+Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.0.4
+Stable tag: 1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,10 @@ Sell tickets for your event with PayPal. No Coding Required. Official PayPal Par
 = Overview =
 
 This plugin will allow you to sell etickets for your event on your website.
+
+Watch this short video of how the plugin works:
+
+[youtube https://www.youtube.com/watch?v=y6OVaBi0nuU]
 
 Simply install the plugin, enter your PayPal business information on the settings page, make a new event, then place the shortcode on your site.
 
@@ -90,6 +94,10 @@ Yes, there is no limit to the amount you can put on one post / page, or your ent
 5. Button Inserter
 
 == Changelog ==
+	
+= 1.1 =
+* 11/10/2017
+* Fix - Problem with table on mobile device
 
 = 1.0.4 =
 * 11/8/2017
