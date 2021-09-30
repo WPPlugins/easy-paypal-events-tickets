@@ -383,7 +383,7 @@ function wpeevent_options($atts) {
 	$output .= "<div $alignment>";
 	
 	if ($wpeevent_button_show == "1") {
-		$output .= "$name";
+		$output .= "<label class='wpeevent_eventname'>$name</label>";
 	}
 	
 	$output .= "<form target='$target' action='$redirect_url' method='post'>";
