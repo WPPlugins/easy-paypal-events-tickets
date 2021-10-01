@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 // qr post
 add_action('admin_post_add_wpeevent_button_qr', 'wpplugin_wpeevent_button_qr');
 add_action('admin_post_nopriv_add_wpeevent_button_qr', 'wpplugin_wpeevent_button_qr');

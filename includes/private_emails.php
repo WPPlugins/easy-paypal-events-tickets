@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 		$optionsa = get_option('wpeevent_settingsoptions');
 		foreach ($optionsa as $ka => $va ) { $valuea[$ka] = $va; }
 		

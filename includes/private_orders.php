@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 function wpeevent_plugin_orders() {
 
 
@@ -370,7 +372,7 @@ function wpeevent_plugin_orders() {
 				?>
 				
 				<form id="products-filter" method="get">
-					<input type="hidden" name="page" value="<?php echo $_REQUEST['page'] ?>" />
+					<input type="hidden" name="page" value="<?php echo esc_attr($_REQUEST['page']) ?>" />
 					<?php
 					$testListTable->search_box( 'search', 'search_id' );
 					$testListTable->display() ?>
@@ -519,7 +521,7 @@ function wpeevent_plugin_orders() {
 							?>
 							<script type="text/javascript">
 							<!--
-							window.location = "?page=wpeevent_menu&action=view&status=2&order=<?php echo $post_id ;?>&_wpnonce=<?php echo $_GET['_wpnonce']; ?>"
+							window.location = "?page=wpeevent_menu&action=view&status=2&order=<?php echo esc_attr($post_id); ?>&_wpnonce=<?php echo esc_attr($_GET['_wpnonce']); ?>"
 							//-->
 							</script>
 							<?php
@@ -575,7 +577,7 @@ function wpeevent_plugin_orders() {
 						?>
 						<script type="text/javascript">
 							<!--
-							window.location = "?page=wpeevent_menu&action=view&status=1&order=<?php echo $post_id ;?>&_wpnonce=<?php echo $_GET['_wpnonce']; ?>"
+							window.location = "?page=wpeevent_menu&action=view&status=1&order=<?php echo esc_attr($post_id); ?>&_wpnonce=<?php echo esc_attr($_GET['_wpnonce']); ?>"
 							//-->
 						</script>
 						<?php

@@ -1,7 +1,19 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
+
 		if (isset($_POST['update'])) {
 			
 			$post_id = intval($_GET['product']);
+			
+			
+			// check nonce for security
+			$nonce = $_REQUEST['_wpnonce'];
+			if ( ! wp_verify_nonce( $nonce, 'edit_'.$post_id ) ) {
+				echo "Nonce verification failed.";
+				exit;
+			}
 			
 			if (!$post_id) {
 				echo'<script>window.location="admin.php?page=wpeevent_buttons"; </script>';
@@ -174,11 +186,18 @@
 			}
 		}
 		
+		// check nonce for security
+		$nonce = $_REQUEST['_wpnonce'];
+		if ( ! wp_verify_nonce( $nonce, 'edit_'.$post_id ) ) {
+			echo "Nonce verification failed.";
+			exit;
+		}
+		
 		?>
 		
 		<div style="width:98%;">
 		
-			<form method='post' action='<?php $_SERVER["REQUEST_URI"]; ?>'>
+			<form method='post'>
 			
 				<?php
 				$post_id = intval($_GET['product']);
@@ -409,6 +428,7 @@
 								
 							</td></tr></table>
 							
+						<?php wp_nonce_field( 'edit_'.$post_id ); ?>
 						<input type="hidden" name="update">
 							
 						</td></tr></table>						

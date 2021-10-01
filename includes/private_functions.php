@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 // display activation notice
 add_action('admin_notices', 'wpeevent_admin_notices');
 function wpeevent_admin_notices() {

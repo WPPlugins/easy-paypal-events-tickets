@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 // media button inserter - change button text
 
 function wpeevent_change_button_text( $translation, $text, $domain )

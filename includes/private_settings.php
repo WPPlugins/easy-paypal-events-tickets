@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 function wpeevent_plugin_options() {
 
 	if ( !current_user_can( "manage_options" ) )  {
@@ -118,7 +120,7 @@ function wpeevent_plugin_options() {
 	
 		<table width="100%"><tr><td>
 			<br />
-			<span style="font-size:20pt;">PayPal Events Settings</span>
+			<span style="font-size:20pt;">Easy PayPal Events Settings</span>
 			</td><td valign="bottom">
 			<?php echo wp_nonce_field('nonce_save','action_save'); ?>
 			<input type="submit" name='btn2' class='button-primary' style='font-size: 14px;height: 30px;float: right;' value="Save Settings">

@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 // paypal post
 add_action('admin_post_add_wpeevent_button_ipn', 'wpplugin_wpeevent_button_ipn');
 add_action('admin_post_nopriv_add_wpeevent_button_ipn', 'wpplugin_wpeevent_button_ipn');

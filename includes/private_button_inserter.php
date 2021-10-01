@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_action('init', 'wpeevent_button_media_buttons_init');
 
 function wpeevent_button_media_buttons_init() {

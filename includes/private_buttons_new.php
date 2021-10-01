@@ -1,8 +1,18 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 global $current_user;
 
 	if (isset($_POST['update'])) {
+		
+		// check nonce for security
+		$nonce = $_REQUEST['_wpnonce'];
+		if ( ! wp_verify_nonce( $nonce, 'wpeevent_button_new' ) ) {
+			echo "Nonce verification failed.";
+			exit;
+		}
+		
 		$my_post = array(
 		  'post_title'    => sanitize_text_field($_POST['wpeevent_button_name']),
 		  'post_status'   => 'publish',
@@ -183,7 +193,7 @@ global $current_user;
 	
 	<div style="width:98%;">
 		
-			<form method='post' action='<?php $_SERVER["REQUEST_URI"]; ?>'>
+			<form method='post'>
 				
 				<table width="100%"><tr><td valign="bottom" width="85%">
 					<br />
@@ -388,7 +398,9 @@ global $current_user;
 							</td></tr></table>
 							
 						<input type="hidden" name="update">
-							
+						
+						<?php wp_nonce_field('wpeevent_button_new'); ?>
+						
 						</td></tr></table>						
 				</div>
 				
