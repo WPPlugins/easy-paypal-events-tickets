@@ -10,7 +10,7 @@ function wpeevent_plugin_options() {
 
 	?>
 	
-	<form method='post' action='<?php $_SERVER["REQUEST_URI"]; ?>'>
+	<form method='post' action='<?php esc_url($_SERVER["REQUEST_URI"]); ?>'>
 		
 		<?php
 		// save and update options
@@ -50,18 +50,10 @@ function wpeevent_plugin_options() {
 			//$options['image_1'] = 			sanitize_text_field($_POST['image_1']);
 			$options['cancel'] = 			sanitize_text_field($_POST['cancel']);
 			$options['return'] = 			sanitize_text_field($_POST['return']);
-			
-			if (isset($_POST['send_admin_email'])) {
-				$options['send_admin_email'] = sanitize_text_field($_POST['send_admin_email']);
-			} else {
-				$options['send_admin_email'] = "0";
-			}
-			
-			if (isset($_POST['send_customer_email'])) {
-				$options['send_customer_email'] = sanitize_text_field($_POST['send_customer_email']);
-			} else {
-				$options['send_customer_email'] = "0";
-			}
+
+			$options['send_admin_email'] = isset($_POST['send_admin_email']) ? sanitize_text_field($_POST['send_admin_email']) : "0";
+
+            $options['send_customer_email'] = isset($_POST['send_customer_email']) ? sanitize_text_field($_POST['send_customer_email']) : "0";
 			
 			$options['admin_from'] = 				sanitize_text_field($_POST['admin_from']);
 			$options['admin_email'] = 				sanitize_text_field($_POST['admin_email']);
@@ -135,9 +127,9 @@ function wpeevent_plugin_options() {
 		<?php
 		
 		if (isset($_POST['hidden_tab_value'])) {
-			$active_tab =  $_POST['hidden_tab_value'];
+			$active_tab =  sanitize_text_field($_POST['hidden_tab_value']);
 		} else {
-			$active_tab = isset( $_GET[ 'tab' ] ) ? $_GET[ 'tab' ] : '1';
+			$active_tab = isset( $_GET[ 'tab' ] ) ? sanitize_text_field($_GET[ 'tab' ]) : '1';
 		}
 		
 		
@@ -341,7 +333,7 @@ function wpeevent_plugin_options() {
 			<table><tr><td colspan="2">
 				<h3>PayPal Accounts</h3></td></tr><tr><td>
 				
-				<b>Live Account:</b> </td><td><input type='text' name='liveaccount' value='<?php echo $value['liveaccount']; ?>'> Required </td></tr><tr><td>
+				<b>Live Account:</b> </td><td><input type='text' name='liveaccount' value='<?php echo esc_attr($value['liveaccount']); ?>'> Required </td></tr><tr><td>
 				</td><td colspan="2">
 				<br />Enter a valid Merchant account ID (strongly recommend) or PayPal account email address. All payments will go to this account.
 				<br /><br />You can find your Merchant account ID in your PayPal account under Profile -> My business info -> Merchant account ID
@@ -350,7 +342,7 @@ function wpeevent_plugin_options() {
 				
 				</td></tr><tr><td>
 				
-				<b>Sandbox Account:</b> </td><td><input type='text' name='sandboxaccount' value='<?php echo $value['sandboxaccount']; ?>'> Optional</td></tr><tr><td>
+				<b>Sandbox Account:</b> </td><td><input type='text' name='sandboxaccount' value='<?php echo esc_attr($value['sandboxaccount']); ?>'> Optional</td></tr><tr><td>
 				</td><td colspan="2">
 				<br />Enter a valid sandbox PayPal account email address. A Sandbox account is a PayPal accont with fake money used for testing. <br />This is useful to make sure your PayPal account and settings are working properly being going live.
 				<br /><br />To create a Sandbox account, you first need a Developer Account. You can sign up for free at the <a target='_blank' href='https://www.paypal.com/webapps/merchantboarding/webflow/unifiedflow?execution=e1s2'>PayPal Developer</a> site. <br /><br />
@@ -413,16 +405,16 @@ function wpeevent_plugin_options() {
 				?>
 				
 				<b>From name:</b></td><td>
-				<input type="text" name="admin_from" value="<?php echo $value['admin_from']; ?>">Required if admin email enabled, default: Wordpress.</td></tr><tr><td valign="top">
+				<input type="text" name="admin_from" value="<?php echo esc_attr($value['admin_from']); ?>">Required if admin email enabled, default: Wordpress.</td></tr><tr><td valign="top">
 				
 				<b>Admin email address:</b></td><td>
-				<input type="text" name="admin_email" value="<?php echo $value['admin_email']; ?>"> Required if admin email enabled</td></tr><tr><td valign="top">
+				<input type="text" name="admin_email" value="<?php echo esc_attr($value['admin_email']); ?>"> Required if admin email enabled</td></tr><tr><td valign="top">
 				
 				<b>Admin CC email address:</b></td><td>
-				<input type="text" name="admin_cc_email" value="<?php echo $value['admin_cc_email']; ?>"> Optional</td></tr><tr><td valign="top">
+				<input type="text" name="admin_cc_email" value="<?php echo esc_attr($value['admin_cc_email']); ?>"> Optional</td></tr><tr><td valign="top">
 				
 				<b>Admin email subject line:</b></td><td>
-				<input type="text" name="admin_subject" value="<?php echo $value['admin_subject']; ?>"> Required if admin email enabled </td></tr><tr><td valign="top">
+				<input type="text" name="admin_subject" value="<?php echo esc_attr($value['admin_subject']); ?>"> Required if admin email enabled </td></tr><tr><td valign="top">
 				
 				<br /><b>Admin email template:</b></td><td>
 				
@@ -474,13 +466,13 @@ function wpeevent_plugin_options() {
 				
 				
 				<b>Customer email subject line:</b></td><td>
-				<input type="text" name="customer_subject" value="<?php echo $value['customer_subject']; ?>"> Required if customer email enabled </td></tr><tr><td valign="top">
+				<input type="text" name="customer_subject" value="<?php echo esc_attr($value['customer_subject']); ?>"> Required if customer email enabled </td></tr><tr><td valign="top">
 				
 
 				<br /><b>Customer email template:</b></td><td>
 				
 				<?php
-				$content = "";
+				//$content = "";
 				$content = $value['customer_email_template'];
 				$content = stripslashes($content);
 				$editor_id = 'customer_email_template_id';
@@ -531,10 +523,10 @@ function wpeevent_plugin_options() {
 				
 				<!--
 				<input <?php if ($value['size'] == "8") { echo "checked='checked'"; } ?> type='radio' name='size' value='8'>Custom <br />
-				<input type="text" id="image_1" name="image_1" size="14" value="<?php echo $value['image_1']; ?>">
+				<input type="text" id="image_1" name="image_1" size="14" value="<?php //echo $value['image_1']; ?>">
 				<input id="_btn" class="upload_image_button" type="button" value="Upload Image"></td></tr>
 				-->
-				
+
 				<tr><td colspan="4">
 				Buttons will automatically change to your language of choice when displayed on site.</td>
 				</tr></table>
@@ -569,14 +561,14 @@ function wpeevent_plugin_options() {
 				<br /><br /></td></tr><tr><td valign="top">
 				
 				<b>Default Cancel URL: </b></td><td valign="top">
-				<input type='text' name='cancel' value='<?php echo $value['cancel']; ?>'> Optional </td></tr><tr><td colspan="2">
-				If the customer goes to PayPal and clicks the cancel button, where do they go. <br />Example: <?php echo $siteurl; ?>/cancel. Max length: 1,024.
+				<input type='text' name='cancel' value='<?php echo esc_attr($value['cancel']); ?>'> Optional </td></tr><tr><td colspan="2">
+				If the customer goes to PayPal and clicks the cancel button, where do they go. <br />Example: <?php echo esc_url($siteurl); ?>/cancel. Max length: 1,024.
 				
 				<br /><br /></td></tr><tr><td valign="top">
 				
 				<b>Default Return URL: </b></td><td valign="top">
-				<input type='text' name='return' value='<?php echo $value['return']; ?>'> Optional </td></tr><tr><td colspan="2">
-				If the customer goes to PayPal and successfully pays, where are they redirected to after. <br />Example: <?php echo $siteurl; ?>/thankyou. Max length: 1,024.
+				<input type='text' name='return' value='<?php echo esc_attr($value['return']); ?>'> Optional </td></tr><tr><td colspan="2">
+				If the customer goes to PayPal and successfully pays, where are they redirected to after. <br />Example: <?php echo esc_url($siteurl); ?>/thankyou. Max length: 1,024.
 				
 				</td></tr></table>
 				
@@ -586,7 +578,7 @@ function wpeevent_plugin_options() {
 		
 		
 		<input type='hidden' name='update'>
-		<input type='hidden' name='hidden_tab_value' id="hidden_tab_value" value="<?php echo $active_tab; ?>">
+		<input type='hidden' name='hidden_tab_value' id="hidden_tab_value" value="<?php echo esc_attr($active_tab); ?>">
 		
 	</form>
 	

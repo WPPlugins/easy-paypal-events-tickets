@@ -16,7 +16,7 @@ function wpeevent_plugin_orders() {
 				
 				// search
 				if (isset($_GET['s'])) {
-					$s = $_GET['s'];
+					$s = sanitize_text_field($_GET['s']);
 				} else {
 					$s = "";
 				}
@@ -84,13 +84,13 @@ function wpeevent_plugin_orders() {
 				
 				
 				$posts = get_posts($args);
-				
-				
-				
+
+
+                $data = array();
 				$count = "0";
 				foreach ($posts as $post) {
 					
-					$id = 				esc_attr($posts[$count]->ID);
+					$id = 				$posts[$count]->ID;
 					$post_title = 		esc_attr($posts[$count]->post_title);
 					$post_date = 		esc_attr($posts[$count]->post_date);
 					$item_number = 		esc_attr(get_post_meta($id,'wpeevent_button_item_number',true));
@@ -108,13 +108,13 @@ function wpeevent_plugin_orders() {
 					$item_qty_2 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_qty_2',true));
 					$item_qty_3 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_qty_3',true));
 					
-					$item_price_1 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_price_1',true));
-					$item_price_2 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_price_2',true));
-					$item_price_3 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_price_3',true));
-					
-					$item_number_1 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_number_1',true));
-					$item_number_2 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_number_2',true));
-					$item_number_3 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_number_3',true));
+					//$item_price_1 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_price_1',true));
+					//$item_price_2 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_price_2',true));
+					//$item_price_3 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_price_3',true));
+
+					//$item_number_1 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_number_1',true));
+					//$item_number_2 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_number_2',true));
+					//$item_number_3 = 	esc_attr(get_post_meta($id,'wpeevent_button_item_number_3',true));
 					
 					
 					$items = $item_name_1." (".$item_qty_1.")<br />";
@@ -148,10 +148,6 @@ function wpeevent_plugin_orders() {
 					);
 					
 					$count++;
-				}
-				
-				if (empty($data)) {
-					$data = array();
 				}
 				
 				return $data;
@@ -197,12 +193,12 @@ function wpeevent_plugin_orders() {
 				$delete_url = wp_nonce_url($delete_bare, 'bulk-'.$this->_args['plural']);
 				
 				$actions = array(
-					'edit'      => "<a href=$view_url>View</a>",
-					'delete'      => "<a href=$delete_url>Delete</a>"
+					'edit'      => '<a href="' . esc_url($view_url) . '">View</a>',
+					'delete'    => '<a href="' . esc_url($delete_url) . '">Delete</a>'
 				);
 				
 				return sprintf('%1$s %2$s',
-					$item['order'],
+					esc_html($item['order']),
 					$this->row_actions($actions)
 				);
 			}
@@ -211,8 +207,8 @@ function wpeevent_plugin_orders() {
 			function column_cb($item) {
 				return sprintf(
 					'<input type="checkbox" name="%1$s[]" value="%2$s" />',
-					$this->_args['singular'],
-					$item['ID']
+					esc_attr($this->_args['singular']),
+					esc_attr($item['ID'])
 				);
 			}
 
@@ -281,8 +277,8 @@ function wpeevent_plugin_orders() {
 				
 				if (isset($_REQUEST['orderby'])) {
 					function usort_reorder($a,$b) {
-						$orderby = (!empty($_REQUEST['orderby'])) ? $_REQUEST['orderby'] : 'order';
-						$order = (!empty($_REQUEST['order'])) ? $_REQUEST['order'] : 'asc';
+						$orderby = (!empty($_REQUEST['orderby'])) ? sanitize_text_field($_REQUEST['orderby']) : 'order';
+						$order = (!empty($_REQUEST['order'])) ? sanitize_text_field($_REQUEST['order']) : 'asc';
 						$result = strcmp($a[$orderby], $b[$orderby]);
 						return ($order==='asc') ? $result : -$result;
 					}
@@ -357,18 +353,21 @@ function wpeevent_plugin_orders() {
 				</td></tr></table>
 				
 				<?php
-				if (isset($_GET['message']) && $_GET['message'] == "deleted") {
-					echo "<div class='updated'><p>Order entry(s) deleted.</p></div>";
-				}
-				if (isset($_GET['message']) && $_GET['message'] == "nothing") {
-					echo "<div class='updated'><p>No action selected.</p></div>";
-				}
-				if (isset($_GET['message']) && $_GET['message'] == "nothing_deleted") {
-					echo "<div class='updated'><p>Nothing selected to delete.</p></div>";
-				}
-				if (isset($_GET['message']) && $_GET['message'] == "error") {
-					echo "<div class='updated'><p>An error occured while processing the query. Please try again.</p></div>";
-				}
+                if (isset($_GET['message'])) {
+                    switch ($_GET['message']){
+                        case 'deleted':
+                            echo "<div class='updated'><p>Order entry(s) deleted.</p></div>";
+                            break;
+                        case 'nothing':
+                            echo "<div class='updated'><p>No action selected.</p></div>";
+                            break;
+                        case 'nothing_deleted':
+                            echo "<div class='updated'><p>Nothing selected to delete.</p></div>";
+                            break;
+                        case 'error':
+                            echo "<div class='updated'><p>An error occured while processing the query. Please try again.</p></div>";
+                    }
+                }
 				?>
 				
 				<form id="products-filter" method="get">
@@ -410,7 +409,7 @@ function wpeevent_plugin_orders() {
 			check_admin_referer('view_'.$post_id);
 			
 			$post_data = get_post($post_id);
-			$title = $post_data->post_title;
+			//$title = $post_data->post_title;
 			$date = $post_data->post_date;
 			$txn_id = get_post_meta($post_id,'wpeevent_button_txn_id',true);
 			?>
@@ -424,12 +423,12 @@ function wpeevent_plugin_orders() {
 			
 			<?php
 			// error
-			if (isset($error) && isset($error) && isset($message)) {
-				echo "<div class='error'><p>"; echo $message; echo"</p></div>";
+			if (isset($error) && isset($message)) {
+				echo "<div class='error'><p>"; echo esc_html($message); echo"</p></div>";
 			}
 			// saved
-			if (!isset($error)&& !isset($error) && isset($message)) {
-				echo "<div class='updated'><p>"; echo $message; echo"</p></div>";
+			if (!isset($error) && isset($message)) {
+				echo "<div class='updated'><p>"; echo esc_html($message); echo"</p></div>";
 			}
 			?>
 			
@@ -437,26 +436,26 @@ function wpeevent_plugin_orders() {
 			
 			<div style="background-color:#fff;padding:8px;border: 1px solid #CCCCCC;"><br />
 			
-				<span style="font-size:16pt;">Order #<?php echo $post_id; ?> Details</span>
+				<span style="font-size:16pt;">Order #<?php echo esc_html($post_id); ?> Details</span>
 				<br /><br />
 				
 				<table width="430px"><tr><td>
 					
 					<b>Transaction</b></td></tr><tr><td>
 					PayPal Transaction ID: </td><td><a target="_blank" href="https://www.paypal.com/us/cgi-bin/webscr?cmd=_view-a-trans&id=<?php echo esc_attr($txn_id); ?>"><?php echo esc_attr($txn_id); ?></a></td></tr><tr><td>
-					Order Date: </td><td><?php echo esc_attr($date); ?></td></tr><tr><td>
-					Order Status: </td><td><?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_payment_status',true)); ?></td></tr><tr><td>
-					Total Amount: </td><td><?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_payment_amount',true)); ?></td></tr><tr><td>
+					Order Date: </td><td><?php echo esc_html($date); ?></td></tr><tr><td>
+					Order Status: </td><td><?php echo esc_html(get_post_meta($post_id,'wpeevent_button_payment_status',true)); ?></td></tr><tr><td>
+					Total Amount: </td><td><?php echo esc_html(get_post_meta($post_id,'wpeevent_button_payment_amount',true)); ?></td></tr><tr><td>
 					
 					<br /></td><td></td></tr><tr><td>
 					<b>Payer</b></td></tr><tr><td>
-					Payer Email: </td><td><?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_payer_email',true)); ?></td></tr><tr><td>
-					Payer Currency: </td><td><?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_payment_currency',true)); ?></td></tr><tr><td>
-					eTicket Scanned: </td><td><?php	if (esc_attr(get_post_meta($post_id,'wpeevent_button_scanned',true)) == "1") { echo "Yes"; } else { echo "No"; } ?></td></tr><tr><td>
+					Payer Email: </td><td><?php echo esc_html(get_post_meta($post_id,'wpeevent_button_payer_email',true)); ?></td></tr><tr><td>
+					Payer Currency: </td><td><?php echo esc_html(get_post_meta($post_id,'wpeevent_button_payment_currency',true)); ?></td></tr><tr><td>
+					eTicket Scanned: </td><td><?php	if (get_post_meta($post_id,'wpeevent_button_scanned',true) == "1") { echo "Yes"; } else { echo "No"; } ?></td></tr><tr><td>
 					
 					<br /></td><td></td></tr><tr><td>
 					<b>Event</b></td></tr><tr><td>
-					Event Name: </td><td><?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_event_name',true)); ?></td></tr><tr><td>
+					Event Name: </td><td><?php echo esc_html(get_post_meta($post_id,'wpeevent_button_event_name',true)); ?></td></tr><tr><td>
 					
 					<br /></td><td></td></tr><tr><td>
 					<b>Items Sold</b></td></tr><tr>
@@ -464,23 +463,23 @@ function wpeevent_plugin_orders() {
 					<?php
 					// pre count for border seperator
 						for( $i = 0; $i<20; $i++ ) {
-							$wpeevent_button_item_name = esc_attr(get_post_meta($post_id,"wpeevent_button_item_name_$i",true));
+							$wpeevent_button_item_name = get_post_meta($post_id,"wpeevent_button_item_name_$i",true);
 							if (isset($wpeevent_button_item_name)) {
 								$count = $i;
 							}
 						}
 						
-						$custom = esc_attr(get_post_meta($post_id,'wpeevent_button_custom',true));
+						$custom = intval(get_post_meta($post_id,'wpeevent_button_custom',true));
 						
 						$out = "";
 						for( $i = 0; $i<20; $i++ ) {
-							if (esc_attr(get_post_meta($post_id,"wpeevent_button_item_name_$i",true))) {
+							if (get_post_meta($post_id,"wpeevent_button_item_name_$i",true)) {
 								$out .= "<td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>";
 								$out .= "#$i </td><td width='120px'>";
-								$out .= esc_attr(get_post_meta($custom,'wpeevent_button_h_name',true)); $out .= "</td><td>"; $out .= esc_attr(get_post_meta($post_id,"wpeevent_button_item_name_$i",true)); $out .= "</td></tr><tr><td></td><td>";
-								$out .= esc_attr(get_post_meta($custom,'wpeevent_button_h_title',true)); $out .= "</td><td>"; $out .= esc_attr(get_post_meta($post_id,"wpeevent_button_item_qty_$i",true)); $out .="</td></tr><tr><td></td><td>";
-								$out .= "ID"; $out .= "</td><td>"; $out .= esc_attr(get_post_meta($post_id,"wpeevent_button_item_number_$i",true)); $out .="</td></tr><tr><td></td><td>";
-								$out .= esc_attr(get_post_meta($custom,'wpeevent_button_h_price',true)); $out .= "</td><td>"; $amount = esc_attr(get_post_meta($post_id,"wpeevent_button_item_price_$i",true)); $out .= number_format((float)$amount, 2, '.', '');
+								$out .= esc_html(get_post_meta($custom,'wpeevent_button_h_name',true)); $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_name_$i",true)); $out .= "</td></tr><tr><td></td><td>";
+								$out .= esc_html(get_post_meta($custom,'wpeevent_button_h_title',true)); $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_qty_$i",true)); $out .="</td></tr><tr><td></td><td>";
+								$out .= "ID"; $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_number_$i",true)); $out .="</td></tr><tr><td></td><td>";
+								$out .= esc_html(get_post_meta($custom,'wpeevent_button_h_price',true)); $out .= "</td><td>"; $amount = esc_html(get_post_meta($post_id,"wpeevent_button_item_price_$i",true)); $out .= number_format((float)$amount, 2, '.', '');
 								if ($count == $i) {
 									$out .= "</td></tr><tr><td colspan='3' style='border-top:1px dashed #888;'>";
 								} else {
@@ -500,7 +499,7 @@ function wpeevent_plugin_orders() {
 					
 					</td><td>Resend eTicket: </td><td>Email:
 					
-					<form action='<?php $_SERVER["REQUEST_URI"]; ?>' method="POST">
+					<form action='<?php esc_url($_SERVER["REQUEST_URI"]); ?>' method="POST">
 					<input type="text" name="email" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_payer_email',true)); ?>" style="width:180px;">
 					<br /><?php if(isset($_GET['status']) && $_GET['status'] == "1") { echo "<b>Email Sent</b>"; } if(isset($_GET['status']) && $_GET['status'] == "2") { echo "<b>Enter email address</b>"; } ?>
 					</td><td>
@@ -515,7 +514,7 @@ function wpeevent_plugin_orders() {
 					if (isset($_POST['send_customer_email'])) {
 						$send_customer_email = "1";
 						
-						$payer_email = $_POST['email'];
+						$payer_email = sanitize_email($_POST['email']);
 						
 							if (empty($payer_email)) {
 							?>
@@ -535,21 +534,21 @@ function wpeevent_plugin_orders() {
 						
 						// pre count for border seperator
 						for( $i = 0; $i<20; $i++ ) {
-							if (esc_attr(get_post_meta($post_id,"wpeevent_button_item_name_$i",true))) {
+							if (get_post_meta($post_id,"wpeevent_button_item_name_$i",true)) {
 								$count  = $i;
 							}
 						}
 						
-						$custom = esc_attr(get_post_meta($post_id,'wpeevent_button_custom',true));
+						$custom = get_post_meta($post_id,'wpeevent_button_custom',true);
 						
 						$out = "<table width='400px'>";
 						for( $i = 0; $i<20; $i++ ) {
-							if (esc_attr(get_post_meta($post_id,"wpeevent_button_item_name_$i",true))) {
+							if (get_post_meta($post_id,"wpeevent_button_item_name_$i",true)) {
 								$out .= "<td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>";
 								$out .= "#$i </td><td width='120px'>";
-								$out .= esc_attr(get_post_meta($custom,'wpeevent_button_h_name',true)); $out .= "</td><td>"; $out .= esc_attr(get_post_meta($post_id,"wpeevent_button_item_name_$i",true)); $out .= "</td></tr><tr><td></td><td>";
-								$out .= esc_attr(get_post_meta($custom,'wpeevent_button_h_title',true)); $out .= "</td><td>"; $out .= esc_attr(get_post_meta($post_id,"wpeevent_button_item_qty_$i",true)); $out .="</td></tr><tr><td></td><td>";
-								$out .= esc_attr(get_post_meta($custom,'wpeevent_button_h_price',true)); $out .= "</td><td>"; $amount = esc_attr(get_post_meta($post_id,"wpeevent_button_item_price_$i",true)); $out .= number_format((float)$amount, 2, '.', '');
+								$out .= esc_html(get_post_meta($custom,'wpeevent_button_h_name',true)); $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_name_$i",true)); $out .= "</td></tr><tr><td></td><td>";
+								$out .= esc_html(get_post_meta($custom,'wpeevent_button_h_title',true)); $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_qty_$i",true)); $out .="</td></tr><tr><td></td><td>";
+								$out .= esc_html(get_post_meta($custom,'wpeevent_button_h_price',true)); $out .= "</td><td>"; $amount = esc_html(get_post_meta($post_id,"wpeevent_button_item_price_$i",true)); $out .= number_format((float)$amount, 2, '.', '');
 								if ($count == $i) {
 									$out .= "</td></tr><tr><td colspan='3' style='border-top:1px dashed #888;'>";
 								} else {
@@ -603,9 +602,9 @@ function wpeevent_plugin_orders() {
 	if (isset($_GET['action']) && $_GET['action'] == "delete" || isset($_GET['action2']) && $_GET['action2'] == "delete") {
 		
 		if ($_GET['inline'] == "true") {
-			$post_id = array($_GET['order']);
+			$post_id = array(intval($_GET['order']));
 		} else {
-			$post_id = $_GET['order'];
+			$post_id = array_map('intval', $_GET['order']);
 		}
 		
 		if (empty($post_id)) {
@@ -613,9 +612,6 @@ function wpeevent_plugin_orders() {
 		}
 		
 		foreach ($post_id as $to_delete) {
-			
-			$to_delete = intval($to_delete);
-			
 			if (!$to_delete) {
 				echo'<script>window.location="?page=wpeevent_buttons&message=error"; </script>';
 				exit;

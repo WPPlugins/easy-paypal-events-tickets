@@ -32,7 +32,7 @@ function wpeevent_plugin_buttons() {
 						$post_title = "(No Event Name)";
 					}
 					
-					$shortcode = 	'<input type="text" value="[wpeevent id='.$id.']">';
+					$shortcode = '<input type="text" value="[wpeevent id='.$id.']">';
 					
 					if (empty($price)) {
 						$price = "Customer enters amount";
@@ -91,12 +91,12 @@ function wpeevent_plugin_buttons() {
 				$delete_url = wp_nonce_url($delete_bare, 'bulk-'.$this->_args['plural']);
 				
 				$actions = array(
-					'edit'      => "<a href=$edit_url>Edit</a>",
-					'delete'      => "<a href=$delete_url>Delete</a>"
+					'edit'      => '<a href="' . esc_url($edit_url) . '">Edit</a>',
+					'delete'    => '<a href="' . esc_url($delete_url) . '">Delete</a>'
 				);
 				
 				return sprintf('%1$s %2$s',
-					$item['product'],
+                    esc_html($item['product']),
 					$this->row_actions($actions)
 				);
 			}
@@ -106,8 +106,8 @@ function wpeevent_plugin_buttons() {
 			function column_cb($item) {
 				return sprintf(
 					'<input type="checkbox" name="%1$s[]" value="%2$s" />',
-					$this->_args['singular'],
-					$item['ID']
+					esc_attr($this->_args['singular']),
+					esc_attr($item['ID'])
 				);
 			}
 			
@@ -162,8 +162,8 @@ function wpeevent_plugin_buttons() {
 				$data = $this->get_data();
 
 				function usort_reorder($a,$b) {
-					$orderby = (!empty($_REQUEST['orderby'])) ? $_REQUEST['orderby'] : 'product';
-					$order = (!empty($_REQUEST['order'])) ? $_REQUEST['order'] : 'asc';
+					$orderby = (!empty($_REQUEST['orderby'])) ? sanitize_text_field($_REQUEST['orderby']) : 'product';
+					$order = (!empty($_REQUEST['order'])) ? sanitize_text_field($_REQUEST['order']) : 'asc';
 					$result = strcmp($a[$orderby], $b[$orderby]);
 					return ($order==='asc') ? $result : -$result;
 				}
@@ -219,25 +219,28 @@ function wpeevent_plugin_buttons() {
 				</td></tr></table>
 				
 				<?php
-				if (isset($_GET['message']) && $_GET['message'] == "created") {
-					echo "<div class='updated'><p>Event created.</p></div>";
-				}
-				if (isset($_GET['message']) && $_GET['message'] == "deleted") {
-					echo "<div class='updated'><p>Event(s) deleted.</p></div>";
-				}
-				if (isset($_GET['message']) && $_GET['message'] == "nothing") {
-					echo "<div class='updated'><p>No action selected.</p></div>";
-				}
-				if (isset($_GET['message']) && $_GET['message'] == "nothing_deleted") {
-					echo "<div class='updated'><p>Nothing selected to delete.</p></div>";
-				}
-				if (isset($_GET['message']) && $_GET['message'] == "error") {
-					echo "<div class='updated'><p>An error occured while processing the query. Please try again.</p></div>";
-				}
+                if (isset($_GET['message'])) {
+                    switch ($_GET['message']) {
+                        case 'created':
+                            echo "<div class='updated'><p>Event created.</p></div>";
+                            break;
+                        case 'deleted':
+                            echo "<div class='updated'><p>Event(s) deleted.</p></div>";
+                            break;
+                        case 'nothing':
+                            echo "<div class='updated'><p>No action selected.</p></div>";
+                            break;
+                        case 'nothing_deleted':
+                            echo "<div class='updated'><p>Nothing selected to delete.</p></div>";
+                            break;
+                        case 'error':
+                            echo "<div class='updated'><p>An error occured while processing the query. Please try again.</p></div>";
+                    }
+                }
 				?>
 				
 				<form id="products-filter" method="get">
-					<input type="hidden" name="page" value="<?php echo esc_attr($_REQUEST['page']); ?>" />
+					<input type="hidden" name="page" value="<?php echo esc_attr(sanitize_text_field($_REQUEST['page'])); ?>" />
 					<?php $testListTable->display() ?>
 				</form>
 			
@@ -260,7 +263,7 @@ function wpeevent_plugin_buttons() {
 	
 	// admin products page edit product
 	if (isset($_GET['action']) && $_GET['action'] == "edit") {
-		$post_id = $_GET['product'];
+		$post_id = intval($_GET['product']);
 		check_admin_referer('edit_'.$post_id);
 		include_once ('private_buttons_edit.php');
 	}
@@ -270,9 +273,9 @@ function wpeevent_plugin_buttons() {
 	if (isset($_GET['action']) && $_GET['action'] == "delete" || isset($_GET['action2']) && $_GET['action2'] == "delete") {		
 		
 		if ($_GET['inline'] == "true") {
-			$post_id = array($_GET['product']);
+            $post_id = array(intval($_GET['product']));
 		} else {
-			$post_id = $_GET['product'];
+            $post_id = array_map('intval', $_GET['product']);
 		}
 		
 		if (empty($post_id)) {
@@ -281,9 +284,6 @@ function wpeevent_plugin_buttons() {
 		}
 		
 		foreach ($post_id as $to_delete) {
-			
-			$to_delete = intval($to_delete);
-			
 			if (!$to_delete) {
 				echo'<script>window.location="?page=wpeevent_buttons&message=error"; </script>';
 				exit;

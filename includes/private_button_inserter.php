@@ -61,13 +61,11 @@ function wpeevent_button_media_buttons_init() {
 
 						$id = $posts[$count]->ID;
 						$post_title = $posts[$count]->post_title;
-						$price = get_post_meta($id,'wpeevent_button_price',true);
-						$sku = get_post_meta($id,'wpeevent_button_id',true);
 
-						echo "<option value='$id'>";
-						echo "Name: ";
-						echo $post_title;
-						echo "</option>";
+                        printf('<option value="%d">Name: %s</option>',
+                            $id,
+                            esc_html($post_title)
+                        );
 
 						$count++;
 					}

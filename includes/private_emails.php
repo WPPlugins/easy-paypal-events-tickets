@@ -24,13 +24,15 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 				$admin_to = $admin_email;
 			}
 			
+			$admin_email_wp = get_bloginfo('admin_email');
+
 			$admin_subject = $valuea['admin_subject'];
 			
 			$message = $valuea['admin_email_template'];
 			
 			$message = stripslashes($message);
 			
-			$headers[] = 'From: '. $admin_from .' <'. $admin_email .'>' . "\r\n";
+			$headers[] = 'From: '. $admin_from .' <'. $admin_email_wp .'>' . "\r\n";
 			$headers[] = "Content-type: text/html" ;
 			
 			 if ($send_admin_email_test == "1") {
@@ -58,9 +60,15 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 			$admin_subject = str_replace("{event_name}",$event_name,$admin_subject);
 			
 			$message = nl2br($message);
-			
-			$message = $message_start.$message.$message_end;
-			
+
+			if (isset($message_start)) {
+                $message = $message_start.$message;
+            }
+
+            if (isset($message_end)) {
+                $message = $message.$message_end;
+            }
+
 			wp_mail($admin_to, $admin_subject, $message, $headers);
 			
 		}
@@ -80,7 +88,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 			
 			$customer_subject = $valuea['customer_subject'];
 			$admin_from = $valuea['admin_from'];
-			$admin_email = $valuea['admin_email'];
+			$admin_email = get_bloginfo('admin_email');
 			
 			 if ($send_customer_email_test == "1") {
 				$payer_email = $valuea['admin_email'];

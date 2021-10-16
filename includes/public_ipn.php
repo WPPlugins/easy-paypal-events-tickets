@@ -9,7 +9,7 @@ add_action('admin_post_nopriv_add_wpeevent_button_ipn', 'wpplugin_wpeevent_butto
 function wpplugin_wpeevent_button_ipn() {
 
 	$options = get_option('wpeevent_settingsoptions');
-	foreach ($options as $k => $v ) { $value[$k] = esc_attr($v); }
+	foreach ($options as $k => $v ) { $value[$k] = $v; }
 	
 	if ($value['mode'] == "1") {
 		define("USE_SANDBOX", 1);
@@ -45,46 +45,21 @@ function wpplugin_wpeevent_button_ipn() {
 		$paypal_url = "https://www.paypal.com/cgi-bin/webscr";
 	}
 
-	$ch = curl_init($paypal_url);
-	if ($ch == FALSE) {
-		return FALSE;
-	}
+    $args = array(
+        'timeout'   => 30,
+        'headers'   => array(
+            'connection'    => 'close'
+        ),
+        'body'      => $req
+    );
+    $res = wp_safe_remote_post($paypal_url, $args);
 
-	curl_setopt($ch, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
-	curl_setopt($ch, CURLOPT_POST, 1);
-	curl_setopt($ch, CURLOPT_RETURNTRANSFER,1);
-	curl_setopt($ch, CURLOPT_POSTFIELDS, $req);
-	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 1);
-	curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
-	curl_setopt($ch, CURLOPT_FORBID_REUSE, 1);
+    if (is_wp_error($res) || empty($res['body'])) {
+        exit;
+    } else {
+    }
 
-	if(DEBUG == true) {
-		curl_setopt($ch, CURLOPT_HEADER, 1);
-		curl_setopt($ch, CURLINFO_HEADER_OUT, 1);
-	}
-
-	curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 30);
-	curl_setopt($ch, CURLOPT_HTTPHEADER, array('Connection: Close'));
-
-	$res = curl_exec($ch);
-	if (curl_errno($ch) != 0)
-		{
-		if(DEBUG == true) {	
-			error_log(date('[Y-m-d H:i e] '). "Can't connect to PayPal to validate IPN message: " . curl_error($ch) . PHP_EOL, 3, LOG_FILE);
-		}
-		curl_close($ch);
-		exit;
-
-	} else {
-			if(DEBUG == true) {
-				error_log(date('[Y-m-d H:i e] '). "HTTP request of validation request:". curl_getinfo($ch, CURLINFO_HEADER_OUT) ." for IPN payload: $req" . PHP_EOL, 3, LOG_FILE);
-				error_log(date('[Y-m-d H:i e] '). "HTTP response of validation request: $res" . PHP_EOL, 3, LOG_FILE);
-			}
-			curl_close($ch);
-	}
-
-	$tokens = 						explode("\r\n\r\n", trim($res));
-	$res = 							trim(end($tokens));
+    $res = $res['body'];
 
 	if (strcmp ($res, "VERIFIED") == 0) {
 
@@ -92,23 +67,18 @@ function wpplugin_wpeevent_button_ipn() {
 		$txn_id = 					sanitize_text_field($_POST['txn_id']);
 		$custom = 					sanitize_text_field($_POST['custom']);
 		
-		
-		
-		
-		
-		
 		// expode custom value array
 		$custom_array = explode("|", $custom);
 		
 		// get first value
-		$custom = $custom_array[0];
+		$custom = intval($custom_array[0]);
 		
 		
 		// reduce inventory quantity
 		
 		// if setting to turn on decrement inventory is on
-		$inventory == "0";
-		if ($inventory == "1") {
+        //$inventory == "0";
+		if (isset($inventory) && $inventory == "1") {
 			// remove first and last value from array
 			array_shift($custom_array);
 			array_pop($custom_array);
@@ -121,8 +91,8 @@ function wpplugin_wpeevent_button_ipn() {
 			while ($counter < $count_array) {
 				
 				// get old quantity
-				$wpeevent_button_qty = esc_attr(get_post_meta($custom,"wpeevent_button_qty_$counter_alpha",true));
-				if (!$wpeevent_button_qty) { $wpeevent_button_qty = "0"; }
+				$wpeevent_button_qty = intval(get_post_meta($custom,"wpeevent_button_qty_$counter_alpha",true));
+				if (!$wpeevent_button_qty) { $wpeevent_button_qty = 0; }
 				
 				$counter++;
 				$qty_sold = $custom_array[$counter];
@@ -163,7 +133,7 @@ function wpplugin_wpeevent_button_ipn() {
 			$fee = 					sanitize_text_field($_POST['mc_fee']);
 			
 			$ipn_post = array(
-				'post_title'    => $item_name,
+				'post_title'    => $item_name_1,
 				'post_status'   => 'publish',
 				'post_author'   => $post_id_author,
 				'post_type'     => 'wpplugin_event'
@@ -239,49 +209,41 @@ function wpplugin_wpeevent_button_ipn() {
 			if ($item_number_3) {
 				update_post_meta($post_id, 'wpeevent_button_item_number_3', $item_number_3);
 			}
-			
-			
-			
-			$out = "<table width='400px'>";
-				for( $i = 0; $i<20; $i++ ) {
-					if (esc_attr(get_post_meta($post_id,"wpeevent_button_item_name_$i",true))) {
-						$out .= "<td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>";
-						$out .= "#$i </td><td width='120px'>";
-						$out .= esc_attr(get_post_meta($custom,'wpeevent_button_h_name',true)); $out .= "</td><td>"; $out .= esc_attr(get_post_meta($post_id,"wpeevent_button_item_name_$i",true)); $out .= "</td></tr><tr><td></td><td>";
-						$out .= esc_attr(get_post_meta($custom,'wpeevent_button_h_title',true)); $out .= "</td><td>"; $out .= esc_attr(get_post_meta($post_id,"wpeevent_button_item_qty_$i",true)); $out .="</td></tr><tr><td></td><td>";
-						$out .= esc_attr(get_post_meta($custom,'wpeevent_button_h_price',true)); $out .= "</td><td>"; $amount = esc_attr(get_post_meta($post_id,"wpeevent_button_item_price_$i",true)); $out .= number_format((float)$amount, 2, '.', '');
-						if ($count == $i) {
-							$out .= "</td></tr><tr><td colspan='3' style='border-top:1px dashed #888;'>";
-						} else {
-							$out .= "</td></tr><tr><td>";
-						}
-						$out .= "</td></tr><tr>";
-					}
-				}
-			$out .= "</tr></table>";
-			
-			$item_name = $out;
-			
-			
-			
-			
+
+            // pre count for border seperator
+            for( $i = 0; $i<20; $i++ ) {
+                if (get_post_meta($post_id,"wpeevent_button_item_name_$i",true)) {
+                    $count  = $i;
+                }
+            }
+
+            $out = "<table width='400px'>";
+            for( $i = 0; $i<20; $i++ ) {
+                if (get_post_meta($post_id,"wpeevent_button_item_name_$i",true)) {
+                    $out .= "<td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>";
+                    $out .= "#$i </td><td width='120px'>";
+                    $out .= esc_html(get_post_meta($custom,'wpeevent_button_h_name',true)); $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_name_$i",true)); $out .= "</td></tr><tr><td></td><td>";
+                    $out .= esc_html(get_post_meta($custom,'wpeevent_button_h_title',true)); $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_qty_$i",true)); $out .="</td></tr><tr><td></td><td>";
+                    $out .= esc_html(get_post_meta($custom,'wpeevent_button_h_price',true)); $out .= "</td><td>"; $amount = esc_html(get_post_meta($post_id,"wpeevent_button_item_price_$i",true)); $out .= number_format((float)$amount, 2, '.', '');
+                    if ($count == $i) {
+                        $out .= "</td></tr><tr><td colspan='3' style='border-top:1px dashed #888;'>";
+                    } else {
+                        $out .= "</td></tr><tr><td>";
+                    }
+                    $out .= "</td></tr><tr>";
+                }
+            }
+            $out .= "</tr></table>";
+
+            $item_name = $out;
+
 			// send emails
 			$send_admin_email = "1";
 			$send_customer_email = "1";
 			include_once ('private_emails.php');
-			
-			
 		}
 		
-		if(DEBUG == true) {
-			error_log(date('[Y-m-d H:i e] '). "Verified IPN: $req ". PHP_EOL, 3, LOG_FILE);
-		}
 	} else if (strcmp ($res, "INVALID") == 0) {
-		// log for manual investigation
-		if(DEBUG == true) {
-			error_log(date('[Y-m-d H:i e] '). "Invalid IPN: $req" . PHP_EOL, 3, LOG_FILE);
-		}
-		
 	}
 
 }
