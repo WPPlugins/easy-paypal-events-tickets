@@ -6,7 +6,7 @@ Author URI: https://wpplugin.org
 Requires at least: 3.5
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,10 @@ Yes, there is no limit to the amount you can put on one post / page, or your ent
 5. Button Inserter
 
 == Changelog ==
+
+= 1.1.5 =
+* 10/21/21
+* Fix - Changed Google API QR Code Example Link
 
 = 1.1.4 =
 * 10/21/21
