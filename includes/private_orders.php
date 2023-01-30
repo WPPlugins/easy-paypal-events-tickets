@@ -442,7 +442,7 @@ function wpeevent_plugin_orders() {
 				<table width="430px"><tr><td>
 					
 					<b>Transaction</b></td></tr><tr><td>
-					PayPal Transaction ID: </td><td><a target="_blank" href="https://www.paypal.com/us/cgi-bin/webscr?cmd=_view-a-trans&id=<?php echo esc_attr($txn_id); ?>"><?php echo esc_attr($txn_id); ?></a></td></tr><tr><td>
+					PayPal Transaction ID: </td><td><a target="_blank" href="https://www.paypal.com/us/cgi-bin/webscr?cmd=_view-a-trans&id=<?php echo esc_attr($txn_id); ?>"><?php echo esc_html($txn_id); ?></a></td></tr><tr><td>
 					Order Date: </td><td><?php echo esc_html($date); ?></td></tr><tr><td>
 					Order Status: </td><td><?php echo esc_html(get_post_meta($post_id,'wpeevent_button_payment_status',true)); ?></td></tr><tr><td>
 					Total Amount: </td><td><?php echo esc_html(get_post_meta($post_id,'wpeevent_button_payment_amount',true)); ?></td></tr><tr><td>
@@ -475,7 +475,7 @@ function wpeevent_plugin_orders() {
 						for( $i = 0; $i<20; $i++ ) {
 							if (get_post_meta($post_id,"wpeevent_button_item_name_$i",true)) {
 								$out .= "<td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>";
-								$out .= "#$i </td><td width='120px'>";
+								$out .= "#" . esc_html($i) . " </td><td width='120px'>";
 								$out .= esc_html(get_post_meta($custom,'wpeevent_button_h_name',true)); $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_name_$i",true)); $out .= "</td></tr><tr><td></td><td>";
 								$out .= esc_html(get_post_meta($custom,'wpeevent_button_h_title',true)); $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_qty_$i",true)); $out .="</td></tr><tr><td></td><td>";
 								$out .= "ID"; $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_number_$i",true)); $out .="</td></tr><tr><td></td><td>";
@@ -499,7 +499,7 @@ function wpeevent_plugin_orders() {
 					
 					</td><td>Resend eTicket: </td><td>Email:
 					
-					<form action='<?php esc_url($_SERVER["REQUEST_URI"]); ?>' method="POST">
+					<form action='<?php echo esc_url($_SERVER["REQUEST_URI"]); ?>' method="POST">
 					<input type="text" name="email" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_payer_email',true)); ?>" style="width:180px;">
 					<br /><?php if(isset($_GET['status']) && $_GET['status'] == "1") { echo "<b>Email Sent</b>"; } if(isset($_GET['status']) && $_GET['status'] == "2") { echo "<b>Enter email address</b>"; } ?>
 					</td><td>

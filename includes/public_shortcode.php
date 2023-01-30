@@ -383,7 +383,7 @@ function wpeevent_options($atts) {
 	$redirect_url = get_admin_url() . "admin-post.php?action=add_wpeevent_button_redirect";
 	
 	$output = "";
-	$output .= "<div $alignment>";
+	$output .= "<div " . esc_attr($alignment) . ">";
 	
 	if ($wpeevent_button_show == "1") {
 		$output .= "<label class='wpeevent_eventname'>" . esc_html($name) . "</label>";
@@ -409,14 +409,14 @@ function wpeevent_options($atts) {
 	
 	// border
 	if ($wpeevent_button_border == "1") {
-		$output .= "<style> .main-table_$post_id tr { border: 1px solid #d1d1d1 !important; } table { border-collapse: collapse; } .row-qty { width: 15%; } .row-name { width: 30%; } .row-price { width: 15%; } .row-desc { width: 40%; }</style>";
+		$output .= "<style> .main-table_" . esc_attr($post_id) . " tr { border: 1px solid #d1d1d1 !important; } table { border-collapse: collapse; } .row-qty { width: 15%; } .row-name { width: 30%; } .row-price { width: 15%; } .row-desc { width: 40%; }</style>";
 	} else {
 	// no border
-		$output .= "<style> .main-table_$post_id,.main-table_$post_id td,main-table_$post_id tr { border: 0px solid #000000 !important; } .row-qty { width: 15%; } .row-name { width: 30%; } .row-price { width: 15%; } .row-desc { width: 40%; }</style>";
+		$output .= "<style> .main-table_" . esc_attr($post_id) . ",.main-table_" . esc_attr($post_id) . " td,main-table_" . esc_attr($post_id) . " tr { border: 0px solid #000000 !important; } .row-qty { width: 15%; } .row-name { width: 30%; } .row-price { width: 15%; } .row-desc { width: 40%; }</style>";
 	}
 	
 	// draw menu
-	$output .= "<table class='main-table_$post_id' style='width: 100% !important;'>";
+	$output .= "<table class='main-table_" . esc_attr($post_id) . "' style='width: 100% !important;'>";
 	
 	// display column headers
 	if ($wpeevent_button_header == "1") {
@@ -424,7 +424,7 @@ function wpeevent_options($atts) {
 	}
 	
 	// row a
-	$output .= "<tr><td class='row-qty'>"; if (empty($wpeevent_button_qty_a)) { $output .= esc_html($sold_out_text) . "<input type='hidden' name='wpeevent_button_qty_a' value='0'>";  } else { $output .= "<select name='wpeevent_button_qty_a'>"; for ($x = 0; $x <= $wpeevent_button_qty_a; $x++) { $output .= "<option value='$x'>$x</option>"; } $output .= "</select>"; } $output .= "</td>";
+	$output .= "<tr><td class='row-qty'>"; if (empty($wpeevent_button_qty_a)) { $output .= esc_html($sold_out_text) . "<input type='hidden' name='wpeevent_button_qty_a' value='0'>";  } else { $output .= "<select name='wpeevent_button_qty_a'>"; for ($x = 0; $x <= $wpeevent_button_qty_a; $x++) { $output .= "<option value='" . esc_attr($x) . "'>" . esc_html($x) . "</option>"; } $output .= "</select>"; } $output .= "</td>";
 	$output .= "<td class='row-name'>"; if (!empty($wpeevent_button_name_a)) { $output .= esc_html($wpeevent_button_name_a); } $output .= "</td>";
 	$output .= "<td class='row-price'>"; if (!empty($wpeevent_button_price_a)) { $output .= esc_html($wpeevent_button_price_a); } if ($value['show_currency'] == "0") { $output .= " ".esc_html($currency); } $output .= "</td>";
 	$output .= "<td class='row-desc'>"; if (!empty($wpeevent_button_desc_a)) { $output .= esc_html($wpeevent_button_desc_a); }
@@ -433,7 +433,7 @@ function wpeevent_options($atts) {
 	
 	// row b
 	if (!empty($wpeevent_button_name_b)) {
-		$output .= "<tr><td>"; if (empty($wpeevent_button_qty_b)) { $output .= esc_html($sold_out_text) . "<input type='hidden' name='wpeevent_button_qty_b' value='0'>";  } else { $output .= "<select name='wpeevent_button_qty_b'>"; for ($x = 0; $x <= $wpeevent_button_qty_b; $x++) { $output .= "<option value='$x'>$x</option>"; } $output .= "</select>"; } $output .= "</td>";
+		$output .= "<tr><td>"; if (empty($wpeevent_button_qty_b)) { $output .= esc_html($sold_out_text) . "<input type='hidden' name='wpeevent_button_qty_b' value='0'>";  } else { $output .= "<select name='wpeevent_button_qty_b'>"; for ($x = 0; $x <= $wpeevent_button_qty_b; $x++) { $output .= "<option value='" . esc_attr($x) . "'>" . esc_html($x) . "</option>"; } $output .= "</select>"; } $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_name_b)) { $output .= esc_html($wpeevent_button_name_b); } $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_price_b)) { $output .= esc_html($wpeevent_button_price_b); } if ($value['show_currency'] == "0") { $output .= " ".esc_html($currency); }  $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_desc_b)) { $output .= esc_html($wpeevent_button_desc_b); }
@@ -442,7 +442,7 @@ function wpeevent_options($atts) {
 	
 	// row c
 	if (!empty($wpeevent_button_name_c)) {
-		$output .= "<tr><td>"; if (empty($wpeevent_button_qty_c)) { $output .= esc_html($sold_out_text) . "<input type='hidden' name='wpeevent_button_qty_c' value='0'>";  } else { $output .= "<select name='wpeevent_button_qty_c'>"; for ($x = 0; $x <= $wpeevent_button_qty_c; $x++) { $output .= "<option value='$x'>$x</option>"; } $output .= "</select>"; } $output .= "</td>";
+		$output .= "<tr><td>"; if (empty($wpeevent_button_qty_c)) { $output .= esc_html($sold_out_text) . "<input type='hidden' name='wpeevent_button_qty_c' value='0'>";  } else { $output .= "<select name='wpeevent_button_qty_c'>"; for ($x = 0; $x <= $wpeevent_button_qty_c; $x++) { $output .= "<option value='" . esc_attr($x) . "'>" . esc_html($x) . "</option>"; } $output .= "</select>"; } $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_name_c)) { $output .= esc_html($wpeevent_button_name_c); } $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_price_c)) { $output .= esc_html($wpeevent_button_price_c); } if ($value['show_currency'] == "0") { $output .= " ".esc_html($currency); }  $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_desc_c)) { $output .= esc_html($wpeevent_button_desc_c); }
@@ -451,7 +451,7 @@ function wpeevent_options($atts) {
 	
 	// row d
 	if (!empty($wpeevent_button_name_d)) {
-		$output .= "<tr><td>"; if (empty($wpeevent_button_qty_d)) { $output .= esc_html($sold_out_text) . "<input type='hidden' name='wpeevent_button_qty_d' value='0'>";  } else { $output .= "<select name='wpeevent_button_qty_d'>"; for ($x = 0; $x <= $wpeevent_button_qty_d; $x++) { $output .= "<option value='$x'>$x</option>"; } $output .= "</select>"; } $output .= "</td>";
+		$output .= "<tr><td>"; if (empty($wpeevent_button_qty_d)) { $output .= esc_html($sold_out_text) . "<input type='hidden' name='wpeevent_button_qty_d' value='0'>";  } else { $output .= "<select name='wpeevent_button_qty_d'>"; for ($x = 0; $x <= $wpeevent_button_qty_d; $x++) { $output .= "<option value='" . esc_attr($x) . "'>" . esc_html($x) . "</option>"; } $output .= "</select>"; } $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_name_d)) { $output .= esc_html($wpeevent_button_name_d); } $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_price_d)) { $output .= esc_html($wpeevent_button_price_d); } if ($value['show_currency'] == "0") { $output .= " ".esc_html($currency); }  $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_desc_d)) { $output .= esc_html($wpeevent_button_desc_d); }
@@ -460,7 +460,7 @@ function wpeevent_options($atts) {
 	
 	// row e
 	if (!empty($wpeevent_button_name_e)) {
-		$output .= "<tr><td>"; if (empty($wpeevent_button_qty_e)) { $output .= esc_html($sold_out_text) . "<input type='hidden' name='wpeevent_button_qty_e' value='0'>";  } else { $output .= "<select name='wpeevent_button_qty_e'>"; for ($x = 0; $x <= $wpeevent_button_qty_e; $x++) { $output .= "<option value='$x'>$x</option>"; } $output .= "</select>"; } $output .= "</td>";
+		$output .= "<tr><td>"; if (empty($wpeevent_button_qty_e)) { $output .= esc_html($sold_out_text) . "<input type='hidden' name='wpeevent_button_qty_e' value='0'>";  } else { $output .= "<select name='wpeevent_button_qty_e'>"; for ($x = 0; $x <= $wpeevent_button_qty_e; $x++) { $output .= "<option value='" . esc_attr($x) . "'>" . esc_html($x) . "</option>"; } $output .= "</select>"; } $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_name_e)) { $output .= esc_html($wpeevent_button_name_e); } $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_price_e)) { $output .= esc_html($wpeevent_button_price_e); } if ($value['show_currency'] == "0") { $output .= " ".esc_html($currency); }  $output .= "</td>";
 		$output .= "<td>"; if (!empty($wpeevent_button_desc_e)) { $output .= esc_html($wpeevent_button_desc_e); }
@@ -469,10 +469,10 @@ function wpeevent_options($atts) {
 	
 	$output .= "</table>";	
 	
-	$output .= $pp_text."<br />";
+	$output .= esc_html($pp_text)."<br />";
 	
 	$output .= "<input class='wpeevent_paypalbuttonimage' type='image' src='" . esc_attr($img) . "' border='0' name='submit' alt='Make your payments with PayPal. It is free, secure, effective.' style='border: none;'>";
-	$output .= "<img alt='' border='0' style='border:none;display:none;' src='https://www.paypal.com/$language/i/scr/pixel.gif' width='1' height='1'>";
+	$output .= "<img alt='' border='0' style='border:none;display:none;' src='https://www.paypal.com/" . esc_attr($language) . "/i/scr/pixel.gif' width='1' height='1'>";
 	$output .= "</form></div>";
 
 	return $output;

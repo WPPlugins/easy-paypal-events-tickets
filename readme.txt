@@ -4,9 +4,9 @@ Donate link: https://wpplugin.org/donate/
 Tags: PayPal, Events, Tickets, PayPal Buttons, ecommerce
 Author URI: https://wpplugin.org
 Requires at least: 3.5
-Tested up to: 5.8
+Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 1.1.5
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,7 @@ Configure values on the settings page. Make a new event on the events page. Plac
 = Can I put more then one shortcode on the same post / page? =
 Yes, there is no limit to the amount you can put on one post / page, or your entire site.
 
+
 == Screenshots ==
 1. Events Button
 2. Settings Page
@@ -94,6 +95,14 @@ Yes, there is no limit to the amount you can put on one post / page, or your ent
 5. Button Inserter
 
 == Changelog ==
+
+= 1.1.7 =
+* 10/25/21
+* Fix - Security Issues
+
+= 1.1.6 =
+* 10/25/21
+* Fix - Security Issues
 
 = 1.1.5 =
 * 10/21/21

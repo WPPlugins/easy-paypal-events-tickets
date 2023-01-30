@@ -221,7 +221,7 @@ function wpplugin_wpeevent_button_ipn() {
             for( $i = 0; $i<20; $i++ ) {
                 if (get_post_meta($post_id,"wpeevent_button_item_name_$i",true)) {
                     $out .= "<td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>";
-                    $out .= "#$i </td><td width='120px'>";
+                    $out .= "#" . esc_html($i) . " </td><td width='120px'>";
                     $out .= esc_html(get_post_meta($custom,'wpeevent_button_h_name',true)); $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_name_$i",true)); $out .= "</td></tr><tr><td></td><td>";
                     $out .= esc_html(get_post_meta($custom,'wpeevent_button_h_title',true)); $out .= "</td><td>"; $out .= esc_html(get_post_meta($post_id,"wpeevent_button_item_qty_$i",true)); $out .="</td></tr><tr><td></td><td>";
                     $out .= esc_html(get_post_meta($custom,'wpeevent_button_h_price',true)); $out .= "</td><td>"; $amount = esc_html(get_post_meta($post_id,"wpeevent_button_item_price_$i",true)); $out .= number_format((float)$amount, 2, '.', '');

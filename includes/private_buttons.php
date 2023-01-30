@@ -240,7 +240,7 @@ function wpeevent_plugin_buttons() {
 				?>
 				
 				<form id="products-filter" method="get">
-					<input type="hidden" name="page" value="<?php echo esc_attr(sanitize_text_field($_REQUEST['page'])); ?>" />
+					<input type="hidden" name="page" value="<?php echo esc_attr($_REQUEST['page']); ?>" />
 					<?php $testListTable->display() ?>
 				</form>
 			

@@ -63,7 +63,7 @@ function wpeevent_button_media_buttons_init() {
 						$post_title = $posts[$count]->post_title;
 
                         printf('<option value="%d">Name: %s</option>',
-                            $id,
+                            esc_attr($id),
                             esc_html($post_title)
                         );
 

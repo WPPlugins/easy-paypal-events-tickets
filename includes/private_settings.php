@@ -259,26 +259,26 @@ function wpeevent_plugin_options() {
 				
 				<b>Language:</b> </td><td>
 				<select name="language" style="width: 280px">
-				<option <?php if ($value['language'] == "1") { echo "SELECTED"; } ?> value="1">Danish</option>
-				<option <?php if ($value['language'] == "2") { echo "SELECTED"; } ?> value="2">Dutch</option>
-				<option <?php if ($value['language'] == "3") { echo "SELECTED"; } ?> value="3">English</option>
-				<option <?php if ($value['language'] == "20") { echo "SELECTED"; } ?> value="20">English - UK</option>
-				<option <?php if ($value['language'] == "4") { echo "SELECTED"; } ?> value="4">French</option>
-				<option <?php if ($value['language'] == "5") { echo "SELECTED"; } ?> value="5">German</option>
-				<option <?php if ($value['language'] == "6") { echo "SELECTED"; } ?> value="6">Hebrew</option>
-				<option <?php if ($value['language'] == "7") { echo "SELECTED"; } ?> value="7">Italian</option>
-				<option <?php if ($value['language'] == "8") { echo "SELECTED"; } ?> value="8">Japanese</option>
-				<option <?php if ($value['language'] == "9") { echo "SELECTED"; } ?> value="9">Norwgian</option>
-				<option <?php if ($value['language'] == "10") { echo "SELECTED"; } ?> value="10">Polish</option>
-				<option <?php if ($value['language'] == "11") { echo "SELECTED"; } ?> value="11">Portuguese</option>
-				<option <?php if ($value['language'] == "12") { echo "SELECTED"; } ?> value="12">Russian</option>
-				<option <?php if ($value['language'] == "13") { echo "SELECTED"; } ?> value="13">Spanish</option>
-				<option <?php if ($value['language'] == "14") { echo "SELECTED"; } ?> value="14">Swedish</option>
-				<option <?php if ($value['language'] == "15") { echo "SELECTED"; } ?> value="15">Simplified Chinese -China only</option>
-				<option <?php if ($value['language'] == "16") { echo "SELECTED"; } ?> value="16">Traditional Chinese - Hong Kong only</option>
-				<option <?php if ($value['language'] == "17") { echo "SELECTED"; } ?> value="17">Traditional Chinese - Taiwan only</option>
-				<option <?php if ($value['language'] == "18") { echo "SELECTED"; } ?> value="18">Turkish</option>
-				<option <?php if ($value['language'] == "19") { echo "SELECTED"; } ?> value="19">Thai</option>
+				<option <?php selected($value['language'], '1'); ?> value="1">Danish</option>
+				<option <?php selected($value['language'], '2'); ?> value="2">Dutch</option>
+				<option <?php selected($value['language'], '3'); ?> value="3">English</option>
+				<option <?php selected($value['language'], '20'); ?> value="20">English - UK</option>
+				<option <?php selected($value['language'], '4'); ?> value="4">French</option>
+				<option <?php selected($value['language'], '5'); ?> value="5">German</option>
+				<option <?php selected($value['language'], '6'); ?> value="6">Hebrew</option>
+				<option <?php selected($value['language'], '7'); ?> value="7">Italian</option>
+				<option <?php selected($value['language'], '8'); ?> value="8">Japanese</option>
+				<option <?php selected($value['language'], '9'); ?> value="9">Norwgian</option>
+				<option <?php selected($value['language'], '10'); ?> value="10">Polish</option>
+				<option <?php selected($value['language'], '11'); ?> value="11">Portuguese</option>
+				<option <?php selected($value['language'], '12'); ?> value="12">Russian</option>
+				<option <?php selected($value['language'], '13'); ?> value="13">Spanish</option>
+				<option <?php selected($value['language'], '14'); ?> value="14">Swedish</option>
+				<option <?php selected($value['language'], '15'); ?> value="15">Simplified Chinese -China only</option>
+				<option <?php selected($value['language'], '16'); ?> value="16">Traditional Chinese - Hong Kong only</option>
+				<option <?php selected($value['language'], '17'); ?> value="17">Traditional Chinese - Taiwan only</option>
+				<option <?php selected($value['language'], '18'); ?> value="18">Turkish</option>
+				<option <?php selected($value['language'], '19'); ?> value="19">Thai</option>
 				</select></td><td>
 				
 				PayPal currently supports 18 languages.</td></tr><tr><td colspan="2">
@@ -288,31 +288,31 @@ function wpeevent_plugin_options() {
 				
 				<b>Currency:</b> </td><td>
 				<select name="currency" style="width: 280px">
-				<option <?php if ($value['currency'] == "1") { echo "SELECTED"; } ?> value="1">Australian Dollar - AUD</option>
-				<option <?php if ($value['currency'] == "2") { echo "SELECTED"; } ?> value="2">Brazilian Real - BRL</option>
-				<option <?php if ($value['currency'] == "3") { echo "SELECTED"; } ?> value="3">Canadian Dollar - CAD</option>
-				<option <?php if ($value['currency'] == "4") { echo "SELECTED"; } ?> value="4">Czech Koruna - CZK</option>
-				<option <?php if ($value['currency'] == "5") { echo "SELECTED"; } ?> value="5">Danish Krone - DKK</option>
-				<option <?php if ($value['currency'] == "6") { echo "SELECTED"; } ?> value="6">Euro - EUR</option>
-				<option <?php if ($value['currency'] == "7") { echo "SELECTED"; } ?> value="7">Hong Kong Dollar - HKD</option> 	 
-				<option <?php if ($value['currency'] == "8") { echo "SELECTED"; } ?> value="8">Hungarian Forint - HUF</option>
-				<option <?php if ($value['currency'] == "9") { echo "SELECTED"; } ?> value="9">Israeli New Sheqel - ILS</option>
-				<option <?php if ($value['currency'] == "10") { echo "SELECTED"; } ?> value="10">Japanese Yen - JPY</option>
-				<option <?php if ($value['currency'] == "11") { echo "SELECTED"; } ?> value="11">Malaysian Ringgit - MYR</option>
-				<option <?php if ($value['currency'] == "12") { echo "SELECTED"; } ?> value="12">Mexican Peso - MXN</option>
-				<option <?php if ($value['currency'] == "13") { echo "SELECTED"; } ?> value="13">Norwegian Krone - NOK</option>
-				<option <?php if ($value['currency'] == "14") { echo "SELECTED"; } ?> value="14">New Zealand Dollar - NZD</option>
-				<option <?php if ($value['currency'] == "15") { echo "SELECTED"; } ?> value="15">Philippine Peso - PHP</option>
-				<option <?php if ($value['currency'] == "16") { echo "SELECTED"; } ?> value="16">Polish Zloty - PLN</option>
-				<option <?php if ($value['currency'] == "17") { echo "SELECTED"; } ?> value="17">Pound Sterling - GBP</option>
-				<option <?php if ($value['currency'] == "18") { echo "SELECTED"; } ?> value="18">Russian Ruble - RUB</option>
-				<option <?php if ($value['currency'] == "19") { echo "SELECTED"; } ?> value="19">Singapore Dollar - SGD</option>
-				<option <?php if ($value['currency'] == "20") { echo "SELECTED"; } ?> value="20">Swedish Krona - SEK</option>
-				<option <?php if ($value['currency'] == "21") { echo "SELECTED"; } ?> value="21">Swiss Franc - CHF</option>
-				<option <?php if ($value['currency'] == "22") { echo "SELECTED"; } ?> value="22">Taiwan New Dollar - TWD</option>
-				<option <?php if ($value['currency'] == "23") { echo "SELECTED"; } ?> value="23">Thai Baht - THB</option>
-				<option <?php if ($value['currency'] == "24") { echo "SELECTED"; } ?> value="24">Turkish Lira - TRY</option>
-				<option <?php if ($value['currency'] == "25") { echo "SELECTED"; } ?> value="25">U.S. Dollar - USD</option>
+				<option <?php selected($value['currency'], '1'); ?> value="1">Australian Dollar - AUD</option>
+				<option <?php selected($value['currency'], '2'); ?> value="2">Brazilian Real - BRL</option>
+				<option <?php selected($value['currency'], '3'); ?> value="3">Canadian Dollar - CAD</option>
+				<option <?php selected($value['currency'], '4'); ?> value="4">Czech Koruna - CZK</option>
+				<option <?php selected($value['currency'], '5'); ?> value="5">Danish Krone - DKK</option>
+				<option <?php selected($value['currency'], '6'); ?> value="6">Euro - EUR</option>
+				<option <?php selected($value['currency'], '7'); ?> value="7">Hong Kong Dollar - HKD</option>
+				<option <?php selected($value['currency'], '8'); ?> value="8">Hungarian Forint - HUF</option>
+				<option <?php selected($value['currency'], '9'); ?> value="9">Israeli New Sheqel - ILS</option>
+				<option <?php selected($value['currency'], '10'); ?> value="10">Japanese Yen - JPY</option>
+				<option <?php selected($value['currency'], '11'); ?> value="11">Malaysian Ringgit - MYR</option>
+				<option <?php selected($value['currency'], '12'); ?> value="12">Mexican Peso - MXN</option>
+				<option <?php selected($value['currency'], '13'); ?> value="13">Norwegian Krone - NOK</option>
+				<option <?php selected($value['currency'], '14'); ?> value="14">New Zealand Dollar - NZD</option>
+				<option <?php selected($value['currency'], '15'); ?> value="15">Philippine Peso - PHP</option>
+				<option <?php selected($value['currency'], '16'); ?> value="16">Polish Zloty - PLN</option>
+				<option <?php selected($value['currency'], '17'); ?> value="17">Pound Sterling - GBP</option>
+				<option <?php selected($value['currency'], '18'); ?> value="18">Russian Ruble - RUB</option>
+				<option <?php selected($value['currency'], '19'); ?> value="19">Singapore Dollar - SGD</option>
+				<option <?php selected($value['currency'], '20'); ?> value="20">Swedish Krona - SEK</option>
+				<option <?php selected($value['currency'], '21'); ?> value="21">Swiss Franc - CHF</option>
+				<option <?php selected($value['currency'], '22'); ?> value="22">Taiwan New Dollar - TWD</option>
+				<option <?php selected($value['currency'], '23'); ?> value="23">Thai Baht - THB</option>
+				<option <?php selected($value['currency'], '24'); ?> value="24">Turkish Lira - TRY</option>
+				<option <?php selected($value['currency'], '25'); ?> value="25">U.S. Dollar - USD</option>
 				</select></td><td>
 				
 				PayPal currently supports 25 currencies.
@@ -357,8 +357,8 @@ function wpeevent_plugin_options() {
 				<h3>PayPal Options</h3></td></tr><tr><td>
 				
 				<b>Sandbox Mode:</b> </td><td colspan="2">
-				&nbsp; &nbsp; <input <?php if ($value['mode'] == "1") { echo "checked='checked'"; } ?> type='radio' name='mode' value='1'>On (Sandbox mode)
-				&nbsp; &nbsp;  &nbsp;<input <?php if ($value['mode'] == "2") { echo "checked='checked'"; } ?> type='radio' name='mode' value='2'>Off (Live mode)
+				&nbsp; &nbsp; <input <?php checked($value['mode'], '1'); ?> type='radio' name='mode' value='1'>On (Sandbox mode)
+				&nbsp; &nbsp;  &nbsp;<input <?php checked($value['mode'], '2'); ?> type='radio' name='mode' value='2'>Off (Live mode)
 				
 				</td></tr><tr><td>				
 				
@@ -384,7 +384,7 @@ function wpeevent_plugin_options() {
 
 				<b>Send email to admin when item is sold:</b> &nbsp; </td><td>
 				
-				<input type="checkbox" name="send_admin_email" value="1" <?php if ($value['send_admin_email'] == "1") { echo "CHECKED"; } ?>><br /><br /></td></tr><tr><td valign="top">
+				<input type="checkbox" name="send_admin_email" value="1" <?php checked($value['send_admin_email'], '1'); ?>><br /><br /></td></tr><tr><td valign="top">
 				
 				<b>Send test admin email to admin: </b></td><td><a href="?page=wpeevent_settings&send_admin_email&tab=4">Send test email</a> (uses test data)<br /><br /></td></tr><tr><td valign="top">
 				
@@ -443,7 +443,7 @@ function wpeevent_plugin_options() {
 				<h3>Customer Email Settings</h3></td></tr><tr><td valign="top">
 				<b>Send email to customer when item is purchased:</b></td><td>
 				
-				<input type="checkbox" name="send_customer_email" value="1" <?php if ($value['send_customer_email'] == "1") { echo "CHECKED"; } ?>><br /><br /></td></tr><tr><td valign="top">
+				<input type="checkbox" name="send_customer_email" value="1" <?php checked($value['send_customer_email'], '1'); ?>><br /><br /></td></tr><tr><td valign="top">
 				
 				
 				
@@ -511,18 +511,18 @@ function wpeevent_plugin_options() {
 				
 				<b>Default Button Size and style:</b>
 				</td></tr><tr><td valign="top">
-				<input <?php if ($value['size'] == "1") { echo "checked='checked'"; } ?> type='radio' name='size' value='1'>Small Buy Now <br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_buynow_SM.gif'></td><td valign='top' style='text-align: center;'>
-				<input <?php if ($value['size'] == "2") { echo "checked='checked'"; } ?> type='radio' name='size' value='2'>Big Buy Now<br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_buynow_LG.gif'></td><td valign='top' style='text-align: center;'>
-				<input <?php if ($value['size'] == "3") { echo "checked='checked'"; } ?> type='radio' name='size' value='3'>Big Buy Now with Credit Cards <br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif'></td><td valign='top' style='text-align: center;'>
-				<input <?php if ($value['size'] == "7") { echo "checked='checked'"; } ?> type='radio' name='size' value='7'>Gold (English only)<br /><img src='https://www.paypalobjects.com/webstatic/en_US/i/buttons/buy-logo-medium.png'>
+				<input <?php checked($value['size'], '1'); ?> type='radio' name='size' value='1'>Small Buy Now <br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_buynow_SM.gif'></td><td valign='top' style='text-align: center;'>
+				<input <?php checked($value['size'], '2'); ?> type='radio' name='size' value='2'>Big Buy Now<br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_buynow_LG.gif'></td><td valign='top' style='text-align: center;'>
+				<input <?php checked($value['size'], '3'); ?> type='radio' name='size' value='3'>Big Buy Now with Credit Cards <br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif'></td><td valign='top' style='text-align: center;'>
+				<input <?php checked($value['size'], '7'); ?> type='radio' name='size' value='7'>Gold (English only)<br /><img src='https://www.paypalobjects.com/webstatic/en_US/i/buttons/buy-logo-medium.png'>
 				
 				</td></tr><tr><td valign="top">
-				<input <?php if ($value['size'] == "4") { echo "checked='checked'"; } ?> type='radio' name='size' value='4'>Small Pay Now <br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_paynow_SM.gif'></td><td valign='top' style='text-align: center;'>
-				<input <?php if ($value['size'] == "5") { echo "checked='checked'"; } ?> type='radio' name='size' value='5'>Big Pay Now <br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_paynow_LG.gif'></td><td valign='top' style='text-align: center;'>
-				<input <?php if ($value['size'] == "6") { echo "checked='checked'"; } ?> type='radio' name='size' value='6'>Big Pay Now with Credit Cards <br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_paynowCC_LG.gif'></td><td valign='top' style='text-align: center;'>
+				<input <?php checked($value['size'], '4'); ?> type='radio' name='size' value='4'>Small Pay Now <br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_paynow_SM.gif'></td><td valign='top' style='text-align: center;'>
+				<input <?php checked($value['size'], '5'); ?> type='radio' name='size' value='5'>Big Pay Now <br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_paynow_LG.gif'></td><td valign='top' style='text-align: center;'>
+				<input <?php checked($value['size'], '6'); ?> type='radio' name='size' value='6'>Big Pay Now with Credit Cards <br /><img src='https://www.paypalobjects.com/en_US/i/btn/btn_paynowCC_LG.gif'></td><td valign='top' style='text-align: center;'>
 				
 				<!--
-				<input <?php if ($value['size'] == "8") { echo "checked='checked'"; } ?> type='radio' name='size' value='8'>Custom <br />
+				<input <?php checked($value['size'], '8'); ?> type='radio' name='size' value='8'>Custom <br />
 				<input type="text" id="image_1" name="image_1" size="14" value="<?php //echo $value['image_1']; ?>">
 				<input id="_btn" class="upload_image_button" type="button" value="Upload Image"></td></tr>
 				-->
@@ -536,27 +536,27 @@ function wpeevent_plugin_options() {
 				<table><tr><td valign="top">
 				
 				<b>Button opens in:</b></td><td valign="top">
-				<input <?php if ($value['opens'] == "1") { echo "checked='checked'"; } ?>  type='radio' name='opens' value='1'>Same window
-				<input <?php if ($value['opens'] == "2") { echo "checked='checked'"; } ?> type='radio' name='opens' value='2'>New window
+				<input <?php checked($value['opens'], '1'); ?> type='radio' name='opens' value='1'>Same window
+				<input <?php checked($value['opens'], '2'); ?> type='radio' name='opens' value='2'>New window
 				
 				<br /><br /></td></tr><tr><td valign="top">
 				
 				<b>Prompt buyers to include a note with<br /> their payment:</b></td><td valign="top">
-				<input <?php if ($value['no_note'] == "0") { echo "checked='checked'"; } ?> type='radio' name='no_note' value='0'>Yes
-				<input <?php if ($value['no_note'] == "1") { echo "checked='checked'"; } ?> type='radio' name='no_note' value='1'>No
+				<input <?php checked($value['no_note'], '0'); ?> type='radio' name='no_note' value='0'>Yes
+				<input <?php checked($value['no_note'], '1'); ?> type='radio' name='no_note' value='1'>No
 				
 				<br /><br /></td></tr><tr><td valign="top">
 				
 				<b>Prompt buyers for a shipping address:</b></td><td valign="top">
-				<input <?php if ($value['no_shipping'] == "0") { echo "checked='checked'"; } ?> type='radio' name='no_shipping' value='0'>Yes
-				<input <?php if ($value['no_shipping'] == "1") { echo "checked='checked'"; } ?> type='radio' name='no_shipping' value='1'>No
-				<input <?php if ($value['no_shipping'] == "2") { echo "checked='checked'"; } ?> type='radio' name='no_shipping' value='2'>Yes, and require
+				<input <?php checked($value['no_shipping'], '0'); ?> type='radio' name='no_shipping' value='0'>Yes
+				<input <?php checked($value['no_shipping'], '1'); ?> type='radio' name='no_shipping' value='1'>No
+				<input <?php checked($value['no_shipping'], '2'); ?> type='radio' name='no_shipping' value='2'>Yes, and require
 				
 				<br /><br /></td></tr><tr><td valign="top">
 				
 				<b>Include currency code after amount<br /> in event table:</b></td><td valign="top">
-				<input <?php if ($value['show_currency'] == "0") { echo "checked='checked'"; } ?> type='radio' name='show_currency' value='0'>Yes
-				<input <?php if ($value['show_currency'] == "1") { echo "checked='checked'"; } ?> type='radio' name='show_currency' value='1'>No
+				<input <?php checked($value['show_currency'], '0'); ?> type='radio' name='show_currency' value='0'>Yes
+				<input <?php checked($value['show_currency'], '1'); ?> type='radio' name='show_currency' value='1'>No
 				
 				<br /><br /></td></tr><tr><td valign="top">
 				

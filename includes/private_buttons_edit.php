@@ -230,7 +230,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 					<table><tr><td>
 					
 						<b>Shortcode</b> </td><td></td></td></td></tr><tr><td>
-						Shortcode: </td><td><input type="text" readonly="true" value="<?php echo "[wpeevent id=$post_id]"; ?>"></td><td>Put this in a page, post, or <a target="_blank" href="https://wpplugin.org/documentation/?document=2314">in your theme</a>, to show the PayPal Event on your site. <br />You can also use the button inserter found above the page or post editor.</td></tr><tr><td>
+						Shortcode: </td><td><input type="text" readonly="true" value="<?php echo "[wpeevent id=" . esc_attr($post_id) . "]"; ?>"></td><td>Put this in a page, post, or <a target="_blank" href="https://wpplugin.org/documentation/?document=2314">in your theme</a>, to show the PayPal Event on your site. <br />You can also use the button inserter found above the page or post editor.</td></tr><tr><td>
 						</td><td><br /></td></td></td></tr><tr><td>
 						
 						<b>Main</b> </td><td></td></td></td></tr><tr><td>
@@ -238,10 +238,9 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 						
 						<?php
 						$wpeevent_button_show = get_post_meta($post_id, "wpeevent_button_show", true);
-						if ($wpeevent_button_show == "1") { $show_enable = "CHECKED"; } else { $show_enable = ""; }
 						?>
 						
-						Show Name: </td><td><input type="checkbox" name="wpeevent_button_show" value="1" <?php echo $show_enable; ?>></td><td> Optional - Show the name of the event above the purchase box. </td></tr><tr><td>	
+						Show Name: </td><td><input type="checkbox" name="wpeevent_button_show" value="1" <?php checked($wpeevent_button_show, '1'); ?>></td><td> Optional - Show the name of the event above the purchase box. </td></tr><tr><td>
 						
 						</td><td><br /></td></td></td></tr><tr><td>
 						<b>Language & Currency</b> </td><td></td></td></td></tr><tr><td>
@@ -250,90 +249,89 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 						Language: </td><td>
 						<select name="wpeevent_button_language" style="width: 190px">
                             <?php $wpeevent_button_language = get_post_meta($post_id,'wpeevent_button_language',true); ?>
-							<option <?php if($wpeevent_button_language == "0") { echo "SELECTED"; } ?> value="0">Default Language</option>
-							<option <?php if($wpeevent_button_language == "1") { echo "SELECTED"; } ?> value="1">Danish</option>
-							<option <?php if($wpeevent_button_language == "2") { echo "SELECTED"; } ?> value="2">Dutch</option>
-							<option <?php if($wpeevent_button_language == "3") { echo "SELECTED"; } ?> value="3">English</option>
-							<option <?php if($wpeevent_button_language == "20") { echo "SELECTED"; } ?> value="20">English - UK</option>
-							<option <?php if($wpeevent_button_language == "4") { echo "SELECTED"; } ?> value="4">French</option>
-							<option <?php if($wpeevent_button_language == "5") { echo "SELECTED"; } ?> value="5">German</option>
-							<option <?php if($wpeevent_button_language == "6") { echo "SELECTED"; } ?> value="6">Hebrew</option>
-							<option <?php if($wpeevent_button_language == "7") { echo "SELECTED"; } ?> value="7">Italian</option>
-							<option <?php if($wpeevent_button_language == "8") { echo "SELECTED"; } ?> value="8">Japanese</option>
-							<option <?php if($wpeevent_button_language == "9") { echo "SELECTED"; } ?> value="9">Norwgian</option>
-							<option <?php if($wpeevent_button_language == "10") { echo "SELECTED"; } ?> value="10">Polish</option>
-							<option <?php if($wpeevent_button_language == "11") { echo "SELECTED"; } ?> value="11">Portuguese</option>
-							<option <?php if($wpeevent_button_language == "12") { echo "SELECTED"; } ?> value="12">Russian</option>
-							<option <?php if($wpeevent_button_language == "13") { echo "SELECTED"; } ?> value="13">Spanish</option>
-							<option <?php if($wpeevent_button_language == "14") { echo "SELECTED"; } ?> value="14">Swedish</option>
-							<option <?php if($wpeevent_button_language == "15") { echo "SELECTED"; } ?> value="15">Simplified Chinese -China only</option>
-							<option <?php if($wpeevent_button_language == "16") { echo "SELECTED"; } ?> value="16">Traditional Chinese - Hong Kong only</option>
-							<option <?php if($wpeevent_button_language == "17") { echo "SELECTED"; } ?> value="17">Traditional Chinese - Taiwan only</option>
-							<option <?php if($wpeevent_button_language == "18") { echo "SELECTED"; } ?> value="18">Turkish</option>
-							<option <?php if($wpeevent_button_language == "19") { echo "SELECTED"; } ?> value="19">Thai</option>
+							<option <?php selected($wpeevent_button_language, '0'); ?> value="0">Default Language</option>
+							<option <?php selected($wpeevent_button_language, '1'); ?> value="1">Danish</option>
+							<option <?php selected($wpeevent_button_language, '2'); ?> value="2">Dutch</option>
+							<option <?php selected($wpeevent_button_language, '3'); ?> value="3">English</option>
+							<option <?php selected($wpeevent_button_language, '20'); ?> value="20">English - UK</option>
+							<option <?php selected($wpeevent_button_language, '4'); ?> value="4">French</option>
+							<option <?php selected($wpeevent_button_language, '5'); ?> value="5">German</option>
+							<option <?php selected($wpeevent_button_language, '6'); ?> value="6">Hebrew</option>
+							<option <?php selected($wpeevent_button_language, '7'); ?> value="7">Italian</option>
+							<option <?php selected($wpeevent_button_language, '8'); ?> value="8">Japanese</option>
+							<option <?php selected($wpeevent_button_language, '9'); ?> value="9">Norwgian</option>
+							<option <?php selected($wpeevent_button_language, '10'); ?> value="10">Polish</option>
+							<option <?php selected($wpeevent_button_language, '11'); ?> value="11">Portuguese</option>
+							<option <?php selected($wpeevent_button_language, '12'); ?> value="12">Russian</option>
+							<option <?php selected($wpeevent_button_language, '13'); ?> value="13">Spanish</option>
+							<option <?php selected($wpeevent_button_language, '14'); ?> value="14">Swedish</option>
+							<option <?php selected($wpeevent_button_language, '15'); ?> value="15">Simplified Chinese -China only</option>
+							<option <?php selected($wpeevent_button_language, '16'); ?> value="16">Traditional Chinese - Hong Kong only</option>
+							<option <?php selected($wpeevent_button_language, '17'); ?> value="17">Traditional Chinese - Taiwan only</option>
+							<option <?php selected($wpeevent_button_language, '18'); ?> value="18">Turkish</option>
+							<option <?php selected($wpeevent_button_language, '19'); ?> value="19">Thai</option>
 						</select></td><td>Optional - Will override setttings page value.</td></td></td></tr><tr><td>
 						
 
 						Currency: </td><td>
 						<select name="wpeevent_button_currency" style="width: 190px">
                             <?php $wpeevent_button_currency = get_post_meta($post_id,'wpeevent_button_currency',true); ?>
-							<option <?php if($wpeevent_button_currency == "0") { echo "SELECTED"; } ?> value="0">Default Currency</option>
-							<option <?php if($wpeevent_button_currency == "1") { echo "SELECTED"; } ?> value="1">Australian Dollar - AUD</option>
-							<option <?php if($wpeevent_button_currency == "2") { echo "SELECTED"; } ?> value="2">Brazilian Real - BRL</option>
-							<option <?php if($wpeevent_button_currency == "3") { echo "SELECTED"; } ?> value="3">Canadian Dollar - CAD</option>
-							<option <?php if($wpeevent_button_currency == "4") { echo "SELECTED"; } ?> value="4">Czech Koruna - CZK</option>
-							<option <?php if($wpeevent_button_currency == "5") { echo "SELECTED"; } ?> value="5">Danish Krone - DKK</option>
-							<option <?php if($wpeevent_button_currency == "6") { echo "SELECTED"; } ?> value="6">Euro - EUR</option>
-							<option <?php if($wpeevent_button_currency == "7") { echo "SELECTED"; } ?> value="7">Hong Kong Dollar - HKD</option>
-							<option <?php if($wpeevent_button_currency == "8") { echo "SELECTED"; } ?> value="8">Hungarian Forint - HUF</option>
-							<option <?php if($wpeevent_button_currency == "9") { echo "SELECTED"; } ?> value="9">Israeli New Sheqel - ILS</option>
-							<option <?php if($wpeevent_button_currency == "10") { echo "SELECTED"; } ?> value="10">Japanese Yen - JPY</option>
-							<option <?php if($wpeevent_button_currency == "11") { echo "SELECTED"; } ?> value="11">Malaysian Ringgit - MYR</option>
-							<option <?php if($wpeevent_button_currency == "12") { echo "SELECTED"; } ?> value="12">Mexican Peso - MXN</option>
-							<option <?php if($wpeevent_button_currency == "13") { echo "SELECTED"; } ?> value="13">Norwegian Krone - NOK</option>
-							<option <?php if($wpeevent_button_currency == "14") { echo "SELECTED"; } ?> value="14">New Zealand Dollar - NZD</option>
-							<option <?php if($wpeevent_button_currency == "15") { echo "SELECTED"; } ?> value="15">Philippine Peso - PHP</option>
-							<option <?php if($wpeevent_button_currency == "16") { echo "SELECTED"; } ?> value="16">Polish Zloty - PLN</option>
-							<option <?php if($wpeevent_button_currency == "17") { echo "SELECTED"; } ?> value="17">Pound Sterling - GBP</option>
-							<option <?php if($wpeevent_button_currency == "18") { echo "SELECTED"; } ?> value="18">Russian Ruble - RUB</option>
-							<option <?php if($wpeevent_button_currency == "19") { echo "SELECTED"; } ?> value="19">Singapore Dollar - SGD</option>
-							<option <?php if($wpeevent_button_currency == "20") { echo "SELECTED"; } ?> value="20">Swedish Krona - SEK</option>
-							<option <?php if($wpeevent_button_currency == "21") { echo "SELECTED"; } ?> value="21">Swiss Franc - CHF</option>
-							<option <?php if($wpeevent_button_currency == "22") { echo "SELECTED"; } ?> value="22">Taiwan New Dollar - TWD</option>
-							<option <?php if($wpeevent_button_currency == "23") { echo "SELECTED"; } ?> value="23">Thai Baht - THB</option>
-							<option <?php if($wpeevent_button_currency == "24") { echo "SELECTED"; } ?> value="24">Turkish Lira - TRY</option>
-							<option <?php if($wpeevent_button_currency == "25") { echo "SELECTED"; } ?> value="25">U.S. Dollar - USD</option>
+							<option <?php selected($wpeevent_button_currency, '0'); ?> value="0">Default Currency</option>
+							<option <?php selected($wpeevent_button_currency, '1'); ?> value="1">Australian Dollar - AUD</option>
+							<option <?php selected($wpeevent_button_currency, '2'); ?> value="2">Brazilian Real - BRL</option>
+							<option <?php selected($wpeevent_button_currency, '3'); ?> value="3">Canadian Dollar - CAD</option>
+							<option <?php selected($wpeevent_button_currency, '4'); ?> value="4">Czech Koruna - CZK</option>
+							<option <?php selected($wpeevent_button_currency, '5'); ?> value="5">Danish Krone - DKK</option>
+							<option <?php selected($wpeevent_button_currency, '6'); ?> value="6">Euro - EUR</option>
+							<option <?php selected($wpeevent_button_currency, '7'); ?> value="7">Hong Kong Dollar - HKD</option>
+							<option <?php selected($wpeevent_button_currency, '8'); ?> value="8">Hungarian Forint - HUF</option>
+							<option <?php selected($wpeevent_button_currency, '9'); ?> value="9">Israeli New Sheqel - ILS</option>
+							<option <?php selected($wpeevent_button_currency, '10'); ?> value="10">Japanese Yen - JPY</option>
+							<option <?php selected($wpeevent_button_currency, '11'); ?> value="11">Malaysian Ringgit - MYR</option>
+							<option <?php selected($wpeevent_button_currency, '12'); ?> value="12">Mexican Peso - MXN</option>
+							<option <?php selected($wpeevent_button_currency, '13'); ?> value="13">Norwegian Krone - NOK</option>
+							<option <?php selected($wpeevent_button_currency, '14'); ?> value="14">New Zealand Dollar - NZD</option>
+							<option <?php selected($wpeevent_button_currency, '15'); ?> value="15">Philippine Peso - PHP</option>
+							<option <?php selected($wpeevent_button_currency, '16'); ?> value="16">Polish Zloty - PLN</option>
+							<option <?php selected($wpeevent_button_currency, '17'); ?> value="17">Pound Sterling - GBP</option>
+							<option <?php selected($wpeevent_button_currency, '18'); ?> value="18">Russian Ruble - RUB</option>
+							<option <?php selected($wpeevent_button_currency, '19'); ?> value="19">Singapore Dollar - SGD</option>
+							<option <?php selected($wpeevent_button_currency, '20'); ?> value="20">Swedish Krona - SEK</option>
+							<option <?php selected($wpeevent_button_currency, '21'); ?> value="21">Swiss Franc - CHF</option>
+							<option <?php selected($wpeevent_button_currency, '22'); ?> value="22">Taiwan New Dollar - TWD</option>
+							<option <?php selected($wpeevent_button_currency, '23'); ?> value="23">Thai Baht - THB</option>
+							<option <?php selected($wpeevent_button_currency, '24'); ?> value="24">Turkish Lira - TRY</option>
+							<option <?php selected($wpeevent_button_currency, '25'); ?> value="25">U.S. Dollar - USD</option>
 						</select></td><td>Optional - Will override setttings page value.</td></td></td></tr><tr><td>
 						
 						</td><td><br /></td></td></td></tr><tr><td>
 						<b>Other</b> </td><td></td></td></td></tr><tr><td>
 						<!--
 						PayPal Account: </td><td><input type="text" name="wpeevent_button_account" value="<?php //echo esc_attr(get_post_meta($post_id,'wpeevent_button_account',true)); ?>"></td><td> Optional - Will override setttings page value.</td></tr><tr><td>
-						Return URL: </td><td><input type="text" name="wpeevent_button_return" value="<?php //echo esc_attr(get_post_meta($post_id,'wpeevent_button_return',true)); ?>"></td><td> Optional - Will override setttings page value. <br />Example: <?php echo $siteurl; ?>/thankyou</td></tr><tr><td>
+						Return URL: </td><td><input type="text" name="wpeevent_button_return" value="<?php //echo esc_attr(get_post_meta($post_id,'wpeevent_button_return',true)); ?>"></td><td> Optional - Will override setttings page value. <br />Example: <?php //echo esc_url($siteurl); ?>/thankyou</td></tr><tr><td>
 						-->
 						Button Size: </td><td>
 						<select name="wpeevent_button_buttonsize" style="width:190px;">
                             <?php $wpeevent_button_buttonsize = get_post_meta($post_id,'wpeevent_button_buttonsize',true); ?>
-							<option value="0" <?php if($wpeevent_button_buttonsize == "0") { echo "SELECTED"; } ?>>Default Button</option>
-							<option value="1" <?php if($wpeevent_button_buttonsize == "1") { echo "SELECTED"; } ?>>Small Buy Now</option>
-							<option value="2" <?php if($wpeevent_button_buttonsize == "2") { echo "SELECTED"; } ?>>Big Buy Now</option>
-							<option value="3" <?php if($wpeevent_button_buttonsize == "3") { echo "SELECTED"; } ?>>Big Buy Now with Credit Cards</option>
-							<option value="4" <?php if($wpeevent_button_buttonsize == "4") { echo "SELECTED"; } ?>>Small Pay Now</option>
-							<option value="5" <?php if($wpeevent_button_buttonsize == "5") { echo "SELECTED"; } ?>>Big Pay Now</option>
-							<option value="6" <?php if($wpeevent_button_buttonsize == "6") { echo "SELECTED"; } ?>>Big Pay Now</option>
-							<option value="7" <?php if($wpeevent_button_buttonsize == "7") { echo "SELECTED"; } ?>>Gold (English only)</option>
+							<option value="0" <?php selected($wpeevent_button_buttonsize, '0'); ?>>Default Button</option>
+							<option value="1" <?php selected($wpeevent_button_buttonsize, '1'); ?>>Small Buy Now</option>
+							<option value="2" <?php selected($wpeevent_button_buttonsize, '2'); ?>>Big Buy Now</option>
+							<option value="3" <?php selected($wpeevent_button_buttonsize, '3'); ?>>Big Buy Now with Credit Cards</option>
+							<option value="4" <?php selected($wpeevent_button_buttonsize, '4'); ?>>Small Pay Now</option>
+							<option value="5" <?php selected($wpeevent_button_buttonsize, '5'); ?>>Big Pay Now</option>
+							<option value="6" <?php selected($wpeevent_button_buttonsize, '6'); ?>>Big Pay Now</option>
+							<option value="7" <?php selected($wpeevent_button_buttonsize, '7'); ?>>Gold (English only)</option>
 							
 							<!--
-							<option value="8" <?php //if(esc_attr(get_post_meta($post_id,'wpeevent_button_buttonsize',true)) == "8") { echo "SELECTED"; } ?>>Custom</option>
+							<option value="8" <?php selected($wpeevent_button_buttonsize, '8'); ?>>Custom</option>
 							-->
 						</select></td><td> Optional - Will override setttings page value.</td></tr><tr><td>
 						
 						<?php
 						$wpeevent_button_border = get_post_meta($post_id, "wpeevent_button_border", true);
-						if ($wpeevent_button_border == "1") { $border_enable = "CHECKED"; } else { $border_enable = ""; }
 						?>
 						
-						Show Border: </td><td><input type="checkbox" name="wpeevent_button_border" value="1" <?php echo $border_enable; ?>></td><td> Optional - Show a border around the purchase box cells. </td></tr><tr><td>
+						Show Border: </td><td><input type="checkbox" name="wpeevent_button_border" value="1" <?php checked($wpeevent_button_border, '1'); ?>></td><td> Optional - Show a border around the purchase box cells. </td></tr><tr><td>
 						
 						<?php
 						$pp_test = get_post_meta($post_id,'wpeevent_button_pp_text',true);
@@ -357,10 +355,9 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 						
 						<?php
 						$wpeevent_button_header = get_post_meta($post_id, "wpeevent_button_header", true);
-						if ($wpeevent_button_header == "1") { $show_header = "CHECKED"; } else { $show_header = ""; }
 						?>
 						
-						Show Column Header: </td><td><input type="checkbox" name="wpeevent_button_header" value="1" <?php echo $show_header; ?>></td><td> Optional - Show the column header above the event purchase box. </td>
+						Show Column Header: </td><td><input type="checkbox" name="wpeevent_button_header" value="1" <?php checked($wpeevent_button_header, '1'); ?>></td><td> Optional - Show the column header above the event purchase box. </td>
 						
 						
 						</td><td></td></td></td></tr><tr><td colspan="3">
