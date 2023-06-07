@@ -10,10 +10,10 @@ Tags: PayPal, Events, Tickets, PayPal Buttons, eCommerce
 Author: Scott Paterson
 Author URI: https://wpplugin.org
 License: GPL2
-Version: 1.1.7
+Version: 1.1.8
 */
 
-/*  Copyright 2014-2022 Scott Paterson
+/*  Copyright 2014-2023 Scott Paterson
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -77,11 +77,11 @@ class wpeevent_wpeasyevents {
 	add_option("wpeevent_settingsoptions", $wpeevent_settingsoptions);
 	}
 	
-	function wpeevent_deactivate() {
+	static function wpeevent_deactivate() {
 		delete_option("wpeevent_notice_shown");
 	}
 
-	function wpeevent_uninstall() {
+	static function wpeevent_uninstall() {
 	}
 }
 
