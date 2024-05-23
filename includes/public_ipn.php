@@ -161,7 +161,7 @@ function wpplugin_wpeevent_button_ipn() {
 			$hash = md5($post_date);
 			$qr_url = get_admin_url() . "admin-post.php?action=add_wpeevent_button_qr&order=$custom|$post_id|$hash";
 			$qr_url = urlencode($qr_url);
-			$qr_code = "<img src='https://chart.googleapis.com/chart?chs=150x150&cht=qr&chl=$qr_url&choe=UTF-8' />";
+			$qr_code = "<img src='https://quickchart.io/chart?cht=qr&chs=150x150&chl=$qr_url&choe=UTF-8' />";
 			
 			// item name
 			update_post_meta($post_id, 'wpeevent_button_item_name_1', $item_name_1);

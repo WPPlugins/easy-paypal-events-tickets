@@ -10,7 +10,7 @@ Tags: PayPal, Events, Tickets, PayPal Buttons, eCommerce
 Author: Scott Paterson
 Author URI: https://wpplugin.org
 License: GPL2
-Version: 1.1.9
+Version: 1.1.10
 */
 
 /*  Copyright 2014-2024 Scott Paterson
