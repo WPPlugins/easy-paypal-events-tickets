@@ -570,7 +570,7 @@ function wpeevent_plugin_orders() {
 						$custom = $post_id;
 						$qr_url = get_admin_url() . "admin-post.php?action=add_wpeevent_button_qr&order=$custom|$post_id|$hash";
 						$qr_url = urlencode($qr_url);
-						$qr_code = "<img src='https://chart.googleapis.com/chart?chs=150x150&cht=qr&chl=$qr_url&choe=UTF-8' />";
+						$qr_code = "<img src='https://quickchart.io/chart?cht=qr&chs=150x150&chl=$qr_url&choe=UTF-8' />";
 						
 						include_once ('private_emails.php');
 						?>
