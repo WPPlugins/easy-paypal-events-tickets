@@ -71,6 +71,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 			wp_mail($admin_to, $admin_subject, $message, $headers);
 			
+			
 		}
 		
 		
@@ -97,7 +98,13 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 				$txn_id = "9XS549502E280412S";
 				$event_name = "Test Event Name";
 				$post_id = "001";
-				$qr_code = "<img src='https://quickchart.io/chart?cht=qr&chs=150x150&chl=https%3A%2F%2Fexample.com%2Fwp-admin%2Fadmin-post.php%3Faction%3Dadd_wpeevent_button_qr%26order%3D1321|1321|53bba04f89b048277a00ac3bb7f85dbf&choe=UTF-8' />";
+				
+				
+				$site_url = get_site_url();
+				
+				//echo "$site_url%2Fwp-admin%2Fadmin-post.php%3Faction%3Dadd_wpeevent_button_qr%26order%3D1321|1321|test&choe=UTF-8";
+				
+				$qr_code = "<img src='https://quickchart.io/chart?cht=qr&chs=150x150&chl=$site_url%2Fwp-admin%2Fadmin-post.php%3Faction%3Dadd_wpeevent_button_qr%26order%3D1321|1321|test&choe=UTF-8' />";
 			 }
 			 
 			 

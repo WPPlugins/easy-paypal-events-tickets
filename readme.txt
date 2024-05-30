@@ -6,7 +6,7 @@ Author URI: https://wpplugin.org
 Requires at least: 3.5
 Tested up to: 6.5
 Requires PHP: 5.6
-Stable tag: 1.1.10
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,12 @@ Yes, there is no limit to the amount you can put on one post / page, or your ent
 5. Button Inserter
 
 == Changelog ==
+
+
+= 1.2 =
+* 5/29/24
+* Fix - Fixed QR Code link for test emails.
+* Fix - Fixed PayPal Instant Payment Notifications to work more reliably with the WordPress login system.
 
 = 1.1.10 =
 * 5/22/24

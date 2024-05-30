@@ -3,10 +3,14 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 // paypal post
-add_action('admin_post_add_wpeevent_button_ipn', 'wpplugin_wpeevent_button_ipn');
-add_action('admin_post_nopriv_add_wpeevent_button_ipn', 'wpplugin_wpeevent_button_ipn');
+//add_action('admin_post_add_wpeevent_button_ipn', 'wpplugin_wpeevent_button_ipn');
+//add_action('admin_post_nopriv_add_wpeevent_button_ipn', 'wpplugin_wpeevent_button_ipn');
+
+add_action( 'init', 'wpplugin_wpeevent_button_ipn' );
 
 function wpplugin_wpeevent_button_ipn() {
+
+	if ( isset($_GET['action']) && $_GET['action'] == 'add_wpeevent_button_ipn' ) {
 
 	$options = get_option('wpeevent_settingsoptions');
 	foreach ($options as $k => $v ) { $value[$k] = $v; }
@@ -246,4 +250,5 @@ function wpplugin_wpeevent_button_ipn() {
 	} else if (strcmp ($res, "INVALID") == 0) {
 	}
 
+}
 }
