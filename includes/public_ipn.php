@@ -146,6 +146,55 @@ function wpplugin_wpeevent_button_ipn() {
 			// left here as a debugging tool
 			//$payment_status = file_get_contents("php://input");
 			
+			
+			
+			
+			
+			// before inserting into db and sending emails, make sure we havnt already processed this txn id before		
+			$meta_key = 'wpeevent_button_txn_id';
+
+			// Query posts with the specific meta value
+			$args = array(
+				'post_type' => 'wpplugin_event', // Replace with your post type
+				'meta_query' => array(
+					array(
+						'key' => $meta_key,
+						'value' => $txn_id,
+						'compare' => '='
+					)
+				)
+			);
+
+			$query = new WP_Query($args);
+
+			if ($query->have_posts()) {
+				while ($query->have_posts()) {
+					$query->the_post();
+					$post_id = get_the_ID();
+					
+					// txn id found, exit since it's already in db
+					exit;
+				}
+				wp_reset_postdata();
+			}
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
 			// event name
 			$event_name_data = get_post($custom);
 			$event_name = $event_name_data->post_title;

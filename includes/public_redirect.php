@@ -2,10 +2,14 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-add_action('admin_post_add_wpeevent_button_redirect', 'wpeevent_button_redirect');
-add_action('admin_post_nopriv_add_wpeevent_button_redirect', 'wpeevent_button_redirect');
+//add_action('admin_post_add_wpeevent_button_redirect', 'wpeevent_button_redirect');
+//add_action('admin_post_nopriv_add_wpeevent_button_redirect', 'wpeevent_button_redirect');
+
+add_action( 'init', 'wpeevent_button_redirect' );
 
 function wpeevent_button_redirect() {
+
+	if ( isset($_GET['action']) && $_GET['action'] == 'add_wpeevent_button_redirect' ) {
 
 ?>
 <!doctype html>
@@ -142,6 +146,9 @@ document.wpeevent.submit();
 
 <?php
 
+exit;
+
+}
 }
 
 ?>

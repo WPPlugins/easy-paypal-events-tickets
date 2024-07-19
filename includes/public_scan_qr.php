@@ -42,7 +42,7 @@ function wpplugin_wpeevent_button_qr() {
         <?php
         if ($hash == 'test') {
             echo "<h1><center>This test is working correctly!</center></h1>";
-            echo "<h4><center>For real order the below details will be filled in.</center></h4>";
+            echo "<h4><center>For real orders, the below details will be filled in.</center></h4>";
             echo "<br><br>";
         }
         ?>
