@@ -5,6 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 function wpeevent_plugin_buttons() {
 
 	if (!isset($_GET['action']) || $_GET['action'] == "delete" || !empty($_GET['action2']) == "delete") {
+	
+	
 		
 		// create a table
 		
@@ -271,6 +273,13 @@ function wpeevent_plugin_buttons() {
 	
 	// admin products page delete product
 	if (isset($_GET['action']) && $_GET['action'] == "delete" || isset($_GET['action2']) && $_GET['action2'] == "delete") {		
+		
+		
+		// Nonce verification
+		if (!isset($_GET['_wpnonce']) || !wp_verify_nonce($_GET['_wpnonce'], 'bulk-products')) {
+			wp_die('Security check failed');
+		}
+		
 		
 		if ($_GET['inline'] == "true") {
             $post_id = array(intval($_GET['product']));
