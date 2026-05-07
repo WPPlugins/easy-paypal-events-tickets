@@ -239,7 +239,7 @@ function wpeevent_plugin_orders() {
 			
 						
 			function no_items() {
-				_e( 'No orders found.' );
+				esc_html_e( 'No orders found.', 'easy-paypal-events-tickets' );
 			}
 			
 			function get_bulk_actions() {
@@ -490,7 +490,7 @@ function wpeevent_plugin_orders() {
 						}
 						
 						
-						echo $out;
+						echo wp_kses_post($out);
 						
 					?>
 					
