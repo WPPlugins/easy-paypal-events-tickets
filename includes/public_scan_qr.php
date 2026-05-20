@@ -102,12 +102,18 @@ function wpplugin_wpeevent_button_qr() {
         wp_die('Order not found', 'Invalid Request', array('response' => 404));
     }
 
-    $post_date = $post_data->post_date;
+    // Get the secure token stored with this order
+    $secure_token = get_post_meta($post_id, 'wpeevent_button_qr_token', true);
+    
+    if (empty($secure_token)) {
+        wp_die('Invalid order - security token not found', 'Invalid Request', array('response' => 403));
+    }
 
-    $realhash = md5($post_date);
+    // Generate the expected hash using the stored token
+    $expected_hash = hash_hmac('sha256', $post_id . '|' . $custom, $secure_token);
 
     // Verify hash matches using strict comparison
-    if (hash_equals($realhash, $hash)) {
+    if (hash_equals($expected_hash, $hash)) {
 
         // display information about order
         ?>
@@ -125,7 +131,7 @@ function wpplugin_wpeevent_button_qr() {
         $txn_id = get_post_meta($post_id,'wpeevent_button_txn_id',true);
         ?>
         PayPal Txn ID: </td><td><a target="_blank" href="https://www.paypal.com/us/cgi-bin/webscr?cmd=_view-a-trans&id=<?php echo esc_attr($txn_id); ?>"><?php echo esc_html($txn_id); ?></a></td></tr><tr><td>
-        Order Date: </td><td><?php echo esc_html($post_date); ?></td></tr><tr><td>
+        Order Date: </td><td><?php echo esc_html($post_data->post_date); ?></td></tr><tr><td>
         Order Status: </td><td><?php echo esc_html(get_post_meta($post_id,'wpeevent_button_payment_status',true)); ?></td></tr><tr><td>
         Total Amount: </td><td><?php echo esc_html(get_post_meta($post_id,'wpeevent_button_payment_amount',true)); ?></td></tr><tr><td>
 
